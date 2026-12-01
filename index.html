@@ -205,6 +205,32 @@ footer small{display:block;color:var(--mute);font-size:13px;margin-top:8px;max-w
 .toast.out{animation:toastOut .35s ease forwards}
 @keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+/* combos de navidad */
+.xmas{position:relative;padding:clamp(48px,7vw,84px) 0 clamp(36px,5vw,56px);background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(122,18,30,.28),rgba(11,10,9,0) 70%)}
+.xmas .eyebrow{margin:0;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.xmas h2{margin:10px 0 0;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.xmas h2 .serif{color:var(--gold2)}
+.xmas .lead{margin:12px 0 0;color:var(--soft);max-width:40em}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.combo{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:24px;border:1px solid rgba(212,175,55,.35);background:radial-gradient(ellipse 80% 55% at 50% 30%,#2C241A 0%,#16120E 60%,#100D0A 100%);overflow:hidden;transition:opacity .9s ease,border-color .3s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.combo:hover{border-color:var(--gold2);transform:translateY(-3px)}
+.combo .save{position:absolute;left:14px;top:14px;z-index:2;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(122,18,30,.85);color:#F6E3C0;border:1px solid rgba(233,207,122,.4)}
+.combo .line-up{position:relative;height:clamp(220px,24vw,290px);display:flex;align-items:flex-end;justify-content:center;padding:28px 20px 0;-webkit-box-reflect:below 0 linear-gradient(transparent 82%,rgba(255,255,255,.12))}
+.combo .line-up img{height:var(--h,78%);width:auto;margin:0 -8px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.combo:hover .line-up img:nth-child(1){transform:translateX(-6px) rotate(-2deg)}
+.combo:hover .line-up img:nth-child(3),.combo:hover .line-up img:last-child:nth-child(2){transform:translateX(6px) rotate(2deg)}
+.combo .cbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);background:rgba(11,10,9,.35)}
+.combo .tag{font-size:13px;color:var(--gold)}
+.combo h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.combo .ln{color:var(--soft);font-size:15px}
+.combo .its{font-size:14px;color:var(--mute)}
+.combo .its a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.combo .its a:hover{color:var(--gold2);border-color:var(--gold2)}
+.combo .cp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px}
+.combo .cp b{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--gold2)}
+.combo .cp s{color:var(--mute);font-size:15px}
+.combo .cta{margin-top:10px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
 /* cierre de venta en la ficha */
 .cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .btn.gold{background:var(--gold2);border-color:var(--gold2);color:#1A150D;font-weight:600;text-decoration:none}
@@ -276,10 +302,16 @@ footer small{display:block;color:var(--mute);font-size:13px;margin-top:8px;max-w
   <div class="titles">
     <h1>Los 13 que más <span class="serif">se piden.</span></h1>
     <p>De los 113 perfumes que trabajamos.</p>
-    <a class="scrollcue" href="#coleccion">Ver la colección<i></i></a>
+    <a class="scrollcue" href="#combos">Ver la colección<i></i></a>
   </div>
 </section>
 <div class="wrap">
+  <section class="xmas" id="combos" aria-labelledby="x-title">
+    <p class="eyebrow reveal">Edición Navidad</p>
+    <h2 id="x-title" class="reveal">Combos para <span class="serif">regalar.</span></h2>
+    <p class="lead reveal">Armados con los más pedidos de la vitrina, con un descuento real frente a comprarlos por separado.</p>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
   <div class="band reveal" id="coleccion">
     <span><strong>Probalo antes de comprar.</strong> Muestra de 5 ml al 10 % del precio del frasco, que se descuenta si después lo llevás.</span>
     <span>Tocá un frasco para ver <span class="g">qué te resuelve</span>.</span>
@@ -479,6 +511,27 @@ grid.addEventListener('pointerout', e => { const ph = e.target.closest('.card')?
 grid.addEventListener('click', e => { const h = e.target.closest('.heart'); if (h) { e.preventDefault(); toggleFav(h.dataset.fav, h); } });
 let qt; document.getElementById('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { fQ = e.target.value; render(); }, 140); });
 document.getElementById('sort').addEventListener('change', e => { fSort = e.target.value; render(); });
+
+// ---- combos de navidad ----
+const CMB = [
+  { n: 'Trilogía de Presencia', tag: 'Para él', ln: 'Día, noche y ocasión: los tres momentos cubiertos.', items: ['mandarin-sky', 'club-de-nuit-intense', 'oud-for-glory'], price: 209900 },
+  { n: 'Trío Noche', tag: 'Para él', ln: 'La cena, la salida y el evento.', items: ['asad', '9pm', 'hawas-fire'], price: 254900 },
+  { n: 'Trío Ella', tag: 'Para ella', ln: 'Todos los días, la oficina y la cita.', items: ['yara', 'mayar', 'noble-blush'], price: 179900 },
+  { n: 'Dúo Pareja', tag: 'Para los dos', ln: 'Dos unisex cálidos: uno para cada uno.', items: ['khamrah', 'hayaati-gold-elixir'], price: 119900 },
+];
+const HGT = { 'mandarin-sky': 70, 'club-de-nuit-intense': 84, 'oud-for-glory': 80, 'asad': 84, '9pm': 88, 'hawas-fire': 74, 'yara': 80, 'mayar': 86, 'noble-blush': 78, 'khamrah': 74, 'hayaati-gold-elixir': 86 };
+document.getElementById('cgrid').innerHTML = CMB.map((c, i) => {
+  const ps = c.items.map(id => P.find(p => p.id === id)), sep = ps.reduce((s, p) => s + p.price, 0);
+  const names = ps.map(p => p.n), list = names.length === 3 ? `${names[0]}, ${names[1]} y ${names[2]}` : names.join(' y ');
+  return `<article class="combo reveal" style="transition-delay:${i * 80}ms">
+    <span class="save">Te ahorrás ${fmt(sep - c.price)}</span>
+    <div class="line-up">${ps.map(p => `<img src="hd/${p.id}.webp" alt="${p.n}" loading="lazy" style="--h:${HGT[p.id]}%">`).join('')}</div>
+    <div class="cbody"><span class="tag">${c.tag}</span><h3>${c.n}</h3><span class="ln">${c.ln}</span>
+      <span class="its">${ps.map(p => `<a href="#${p.id}">${p.n}</a>`).join(' · ')}</span>
+      <div class="cp"><b>${fmt(c.price)}</b><s>${fmt(sep)} por separado</s></div>
+      <div class="cta"><a class="btn gold" target="_blank" rel="noopener" href="${WA(`Hola, quiero el combo ${c.n} de Navidad (${list}) a ${fmt(c.price)}.`)}">Pedir el combo</a></div>
+    </div></article>`;
+}).join('');
 
 // ---- avisos ----
 const toasts = document.getElementById('toasts');
