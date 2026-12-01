@@ -1,16 +1,60 @@
 {
   "fecha": "SEMANA DEL 1 AL 7 DE DICIEMBRE",
   "volanta": "LOS COMBOS DE LA SEMANA",
-  "titulo": "Diciembre arranca <span class=\"g\">con calor.</span>",
-  "bajada": "Tres combos para regalar que funcionan con 30 grados.",
+  "titulo": "Cinco regalos <span class=\"g\">por persona.</span>",
+  "bajada": "Es lo que planea comprar cada uno estas fiestas. Un combo resuelve varios de una vez.",
   "navidad": true,
-  "nombres": { "khamrah": "Khamrah", "yara": "Yara", "club-de-nuit-intense": "Club de Nuit Intense", "asad": "Asad", "hayaati-gold-elixir": "Hayaati Gold Elixir",
-    "hawas-fire": "Hawas Fire", "oud-for-glory": "Oud for Glory", "salvo": "Salvo", "9pm": "9pm", "mandarin-sky": "Mandarin Sky",
-    "yara-candy": "Yara Candy", "mayar": "Mayar", "noble-blush": "Noble Blush" },
+  "nombres": {
+    "khamrah": "Khamrah",
+    "yara": "Yara",
+    "club-de-nuit-intense": "Club de Nuit Intense",
+    "asad": "Asad",
+    "hayaati-gold-elixir": "Hayaati Gold Elixir",
+    "hawas-fire": "Hawas Fire",
+    "oud-for-glory": "Oud for Glory",
+    "salvo": "Salvo",
+    "9pm": "9pm",
+    "mandarin-sky": "Mandarin Sky",
+    "yara-candy": "Yara Candy",
+    "mayar": "Mayar",
+    "noble-blush": "Noble Blush"
+  },
   "combos": [
-    { "para": "PARA ÉL", "nombre": "Fresco <span class=\"g\">de día.</span>", "angulo": "Cítricos y notas marinas que no empalagan con calor.", "ids": ["mandarin-sky", "salvo", "hawas-fire"], "separado": 268700, "precio": 223900 },
-    { "para": "PARA ELLA", "nombre": "Dulce <span class=\"g\">liviano.</span>", "angulo": "Frutales que acompañan todo el día sin cansar.", "ids": ["mayar", "yara-candy", "yara"], "separado": 211700, "precio": 175900 },
-    { "para": "PARA LOS DOS", "nombre": "Noche <span class=\"g\">de fiesta.</span>", "angulo": "Para las salidas de fin de año.", "ids": ["khamrah", "9pm"], "separado": 178800, "precio": 148900 }
+    {
+      "para": "PARA ÉL",
+      "nombre": "Ellos, <span class=\"g\">resueltos.</span>",
+      "angulo": "Papá, hermano y cuñado en una sola compra.",
+      "ids": [
+        "salvo",
+        "hawas-fire",
+        "club-de-nuit-intense"
+      ],
+      "separado": 288700,
+      "precio": 237900
+    },
+    {
+      "para": "PARA ELLA",
+      "nombre": "Ellas, <span class=\"g\">resueltas.</span>",
+      "angulo": "Tres perfiles dulces para mamá, hermana y amiga.",
+      "ids": [
+        "yara-candy",
+        "mayar",
+        "noble-blush"
+      ],
+      "separado": 210700,
+      "precio": 173900
+    },
+    {
+      "para": "PARA LOS DOS",
+      "nombre": "Uno para <span class=\"g\">los dos.</span>",
+      "angulo": "Dos unisex para la pareja que comparte perfume.",
+      "ids": [
+        "hayaati-gold-elixir",
+        "oud-for-glory"
+      ],
+      "separado": 139800,
+      "precio": 115900
+    }
   ],
   "cierre_volanta": "ELEGÍ EL TUYO",
   "cierre": "Probalo antes<br><span class=\"g\">con una muestra de 5 ml.</span>",

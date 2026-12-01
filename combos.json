@@ -1,0 +1,39 @@
+{
+  "volanta": "Los combos de la semana",
+  "titulo": "Cinco regalos <span class=\"serif\">por persona.</span>",
+  "bajada": "Es lo que planea comprar cada uno estas fiestas. Un combo resuelve varios de una vez.",
+  "combos": [
+    {
+      "n": "Tres para ellos",
+      "tag": "Para él",
+      "ln": "Papá, hermano y cuñado en una sola compra.",
+      "items": [
+        "salvo",
+        "hawas-fire",
+        "club-de-nuit-intense"
+      ],
+      "price": 237900
+    },
+    {
+      "n": "Tres para ellas",
+      "tag": "Para ella",
+      "ln": "Tres perfiles dulces para mamá, hermana y amiga.",
+      "items": [
+        "yara-candy",
+        "mayar",
+        "noble-blush"
+      ],
+      "price": 173900
+    },
+    {
+      "n": "Uno para los dos",
+      "tag": "Para los dos",
+      "ln": "Dos unisex para la pareja que comparte perfume.",
+      "items": [
+        "hayaati-gold-elixir",
+        "oud-for-glory"
+      ],
+      "price": 115900
+    }
+  ]
+}
