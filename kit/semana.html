@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video semanal "3 combos de la semana" · 1080x1920 · 35 s. Lee la configuración de semana.json (misma carpeta). -->
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Corm;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Corm;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0A09}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 42% at 50% 52%,#2C241A 0%,#15110D 50%,#0B0A09 80%)}
+#bg.xmas{background:radial-gradient(ellipse 70% 26% at 50% 4%,rgba(122,18,30,.42) 0%,rgba(122,18,30,0) 100%),radial-gradient(ellipse 75% 42% at 50% 52%,#2C241A 0%,#15110D 50%,#0B0A09 80%)}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#stage{position:absolute;inset:0}
+.b{position:absolute}
+.b img.m{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.b img.r{position:absolute;left:0;top:100%;width:100%;transform:scaleY(-1);transform-origin:50% 0;opacity:.3;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 38%);margin-top:2px}
+.b .gl{position:absolute;inset:0;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;background:linear-gradient(105deg,rgba(255,240,210,0) 38%,rgba(255,240,210,.36) 50%,rgba(255,240,210,0) 62%);background-size:300% 100%}
+.b .in{position:relative}
+#ov{position:absolute;inset:0;color:#F4EFE6;font-family:Inter,sans-serif;text-align:center}
+.eb{position:absolute;left:0;right:0;font-size:28px;letter-spacing:.34em;font-weight:600;color:#D4AF37}
+.hl{position:absolute;left:60px;right:60px;font-size:68px;line-height:1.08;font-weight:600;letter-spacing:-.03em}
+.g{font-family:Corm,serif;font-style:italic;font-weight:500;color:#E9CF7A;letter-spacing:0}
+.sub{position:absolute;left:100px;right:100px;font-size:33px;line-height:1.4;color:#C9C0B3}
+.sub b{color:#E9CF7A;font-weight:500}
+.price{position:absolute;left:0;right:0;font-size:132px;font-weight:600;letter-spacing:-.04em;color:#E9CF7A}
+.was{position:absolute;left:0;right:0;font-size:36px;color:#A89F92}
+.was s{text-decoration-thickness:3px}
+.url{position:absolute;left:0;right:0;font-size:40px;font-weight:600;color:#E9CF7A}
+.brand{position:absolute;left:0;right:0;font-size:24px;letter-spacing:.4em;font-weight:600;color:#8C8375}
+.dots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:14px}
+.dots i{display:block;width:12px;height:12px;border-radius:50%;background:#3A3328}
+.dots i.on{background:#E9CF7A}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="bg"></div><canvas id="fxb" width="1080" height="1920"></canvas>
+<div id="stage"></div>
+<canvas id="fxf" width="1080" height="1920"></canvas>
+<div id="ov"></div><div id="black"></div>
+<script>
+const W = 1080, H = 1920, D = 35, CUTS = [0, 4.5, 13, 21.5, 30];
+// alto relativo de cada frasco (recortes HD de ../hd/<id>.webp)
+const HREL = { 'khamrah': .80, 'yara': .92, 'club-de-nuit-intense': .95, 'asad': .95, 'hayaati-gold-elixir': .96, 'hawas-fire': .86, 'oud-for-glory': .92,
+  'salvo': .97, '9pm': .98, 'mandarin-sky': .80, 'yara-candy': .88, 'mayar': .98, 'noble-blush': .90 };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeIO = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const fmt = n => 'ARS ' + (Math.round(n / 100) * 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const ov = document.getElementById('ov'), black = document.getElementById('black'), stage = document.getElementById('stage');
+function el(html, cls, top, t0, t, dur = .7, style = '') { const k = ease((t - t0) / dur); return `<div class="${cls}" style="top:${top}px;opacity:${k};transform:translateY(${(1 - k) * 30}px);${style}">${html}</div>`; }
+const out = (t, t1, d = .35) => 1 - ease((t - t1) / d);
+let CF, B = {}, imgs = [];
+function bottle(key, id) {
+  const d = document.createElement('div'); d.className = 'b';
+  d.innerHTML = `<div class="in"><img class="m" src="../hd/${id}.webp"><div class="gl" style="-webkit-mask-image:url(../hd/${id}.webp)"></div><img class="r" src="../hd/${id}.webp"></div>`;
+  stage.appendChild(d); B[key] = d; imgs.push(d.querySelector('img.m')); d.dataset.id = id;
+}
+function place(key, cx, bottom, h, ry, vis, glare, s = 1) {
+  const d = B[key], im = d.querySelector('img.m'), w = h * (im.naturalWidth / im.naturalHeight || .6);
+  d.style.width = w + 'px'; d.style.left = (cx - w / 2) + 'px'; d.style.top = (bottom - h) + 'px'; d.style.opacity = vis;
+  d.style.transform = `perspective(1800px) rotateY(${ry}deg) scale(${s})`; d.style.transformOrigin = '50% 100%';
+  d.querySelector('.gl').style.backgroundPosition = `${glare}% 0`;
+}
+function row(keys, ids, cx, bottom, base, t, vis, gapK = 1) {
+  const n = keys.length, ws = ids.map((id, i) => { const im = B[keys[i]].querySelector('img.m'); return base * (HREL[id] || .9) * (im.naturalWidth / im.naturalHeight || .6); });
+  const gap = 26 * gapK, total = ws.reduce((a, b) => a + b, 0) + gap * (n - 1); let x = cx - total / 2;
+  keys.forEach((k, i) => { const w = ws[i]; place(k, x + w / 2, bottom, base * (HREL[ids[i]] || .9), (i - (n - 1) / 2) * -10 + Math.sin(t * .6 + i) * 5, vis, 120 - ((t * 18 + i * 30) % 140)); x += w + gap; });
+}
+// polvo dorado (y nieve con bokeh rojo si es Navidad)
+const fxb = document.getElementById('fxb').getContext('2d'), fxf = document.getElementById('fxf').getContext('2d');
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawFx(T) {
+  fxb.clearRect(0, 0, W, H); fxf.clearRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    const r = 50 + rnd(i + 9) * 120, sp = 8 + rnd(i + 3) * 16, x = rnd(i) * W + Math.sin(T * .25 + i) * 30;
+    const y = ((rnd(i + 50) * (H + 2 * r) - T * sp) % (H + 2 * r) + (H + 2 * r)) % (H + 2 * r) - r;
+    const red = CF.navidad && i % 4 === 0, a = (.06 + .07 * rnd(i + 70)) * (.75 + .25 * Math.sin(T * 1.3 + i * 2)), c = red ? '170,30,40' : '233,190,110';
+    const g = fxb.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.65, `rgba(${c},${a * .8})`); g.addColorStop(1, `rgba(${c},0)`);
+    fxb.fillStyle = g; fxb.beginPath(); fxb.arc(x, y, r, 0, Math.PI * 2); fxb.fill();
+  }
+  fxf.shadowColor = 'rgba(255,230,170,0.9)'; fxf.shadowBlur = 10;
+  const n = CF.navidad ? 100 : 45;
+  for (let i = 0; i < n; i++) {
+    const dp = rnd(i + 400), sp = (CF.navidad ? 35 : 12) + dp * (CF.navidad ? 85 : 25), rr = 1.1 + dp * (CF.navidad ? 3.2 : 2.2);
+    const x = rnd(i + 200) * W + Math.sin(T * (.5 + dp) + i) * (14 + dp * 22), y = CF.navidad ? ((rnd(i + 300) * (H + 40) + T * sp) % (H + 40)) - 20 : ((rnd(i + 300) * (H + 40) - T * sp) % (H + 40) + H + 40) % (H + 40) - 20;
+    fxf.fillStyle = `rgba(255,${238 - Math.round(dp * 30)},${205 - Math.round(dp * 60)},${(.25 + dp * .45) * (CF.navidad ? 1 : .7)})`; fxf.beginPath(); fxf.arc(x, y, rr, 0, Math.PI * 2); fxf.fill();
+  }
+}
+function intro(t) {
+  const ids = CF.combos.map(c => c.ids[0]).concat(CF.combos.map(c => c.ids[1]).filter(Boolean)).slice(0, 5);
+  const keys = ids.map((id, i) => 'i' + i); const k = easeIO(t / 4.5);
+  row(keys, ids, 540, 1600, 400 + 20 * k, t, Math.min(1, ease(t / 1.2) * 1.3) * out(t, 4.15));
+  ov.innerHTML = el(CF.volanta, 'eb', 250, .35, t) + el(CF.titulo, 'hl', 320, .85, t, .9, 'font-size:78px') + el(CF.bajada, 'sub', 520, 1.7, t, .9) + el(CF.fecha, 'eb', 700, 2.3, t, .9, 'font-size:22px;color:#8C8375');
+}
+function combo(i, t) {
+  const c = CF.combos[i], keys = c.ids.map((id, j) => `c${i}_${j}`);
+  const enter = easeIO(t / .8), leave = out(t, 8.1);
+  row(keys, c.ids, 540 + (1 - enter) * 300, 1210, 520, t, enter * leave, 1);
+  const a = ease((t - 1.0) / .5), strike = ease((t - 1.9) / .4), cnt = easeIO((t - 2.4) / 1.6), land = ease((t - 4.0) / .35);
+  const n = t < 2.4 ? c.separado : lerp(c.separado, c.precio, cnt), big = t < 2.4, sc = 1 + .06 * Math.sin(Math.PI * land);
+  const dots = `<div class="dots" style="top:1858px">${CF.combos.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>`;
+  ov.innerHTML = `<div style="opacity:${leave}">` + el(`COMBO ${i + 1} · ${c.para}`, 'eb', 150, .15, t) + el(c.nombre, 'hl', 205, .35, t, .7, 'font-size:84px') + el(c.angulo, 'sub', 315, .7, t, .8) +
+    `<div style="position:absolute;left:0;right:0;top:1290px;bottom:0;background:linear-gradient(180deg,rgba(11,10,9,0),rgba(11,10,9,.85) 18%)"></div>` +
+    el(c.ids.map(id => CF.nombres[id]).join(' · '), 'sub', 1330, .9, t, .7, 'font-size:28px;color:#8C8375') +
+    `<div class="was" style="top:1410px;opacity:${a * (1 - ease((t - 2.3) / .3)) + ease((t - 2.3) / .3)}">${t < 2.3 ? 'Por separado' : 'Por separado <s>' + fmt(c.separado) + '</s>'}</div>` +
+    `<div class="price" style="top:1460px;opacity:${a};color:${big ? '#F4EFE6' : '#E9CF7A'};transform:scale(${sc})"><span style="position:relative;display:inline-block">${fmt(n)}<span style="position:absolute;left:-2%;top:52%;height:7px;width:${big ? strike * 104 : 0}%;background:#D4AF37;opacity:${1 - ease((t - 2.35) / .2)}"></span></span></div>` +
+    el('Te ahorrás <b>' + fmt(c.separado - c.precio) + '</b> frente a comprarlos por separado.', 'sub', 1660, 4.3, t) + '</div>' + dots;
+}
+function fin(t) {
+  const ids = CF.combos.map(c => c.ids[0]), keys = ids.map((id, i) => 'f' + i);
+  row(keys, ids, 540, 1080, 360, t, ease(t / .8), 1.2);
+  ov.innerHTML = el(CF.cierre_volanta, 'eb', 300, .2, t) + el(CF.cierre, 'hl', 360, .5, t, .8) + el(CF.url, 'url', 1300, 1.3, t, .8) + el('Link en la bio', 'sub', 1365, 1.7, t, .8) +
+    el(CF.firma, 'sub', 1520, 2.2, t, .8, 'font-size:28px;color:#8C8375') + el('ML IMPORTACIONES', 'brand', 1800, 2.6, t, 1);
+}
+window.ready = (async () => {
+  CF = await (await fetch('semana.json', { cache: 'no-store' })).json();
+  if (CF.navidad) document.getElementById('bg').classList.add('xmas');
+  const iids = CF.combos.map(c => c.ids[0]).concat(CF.combos.map(c => c.ids[1]).filter(Boolean)).slice(0, 5);
+  iids.forEach((id, i) => bottle('i' + i, id));
+  CF.combos.forEach((c, i) => c.ids.forEach((id, j) => bottle(`c${i}_${j}`, id)));
+  CF.combos.forEach((c, i) => bottle('f' + i, c.ids[0]));
+  await Promise.all(imgs.map(i => i.decode())); await document.fonts.ready; return true;
+})();
+window.frame = (_, T) => {
+  for (const k in B) B[k].style.opacity = 0;
+  drawFx(T);
+  if (T < CUTS[1]) intro(T); else if (T < CUTS[4]) { const i = Math.floor((T - CUTS[1]) / 8.5); combo(i, T - CUTS[1 + i]); } else fin(T - CUTS[4]);
+  const nearCut = Math.min(...CUTS.slice(1).map(c => Math.abs(T - c)));
+  black.style.opacity = Math.max(1 - T / .45, (T - (D - .45)) / .45, nearCut < .18 ? (1 - nearCut / .18) * .55 : 0, 0);
+  return true;
+};
+</script></body></html>
