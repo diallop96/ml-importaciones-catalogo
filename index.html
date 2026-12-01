@@ -586,7 +586,7 @@ const CMB = [
   { n: 'Dúo Pareja', tag: 'Para los dos', ln: 'Dos unisex cálidos: uno para cada uno.', items: ['khamrah', 'hayaati-gold-elixir'], price: 119900 },
 ];
 const HGT = { 'mandarin-sky': 70, 'club-de-nuit-intense': 84, 'oud-for-glory': 80, 'asad': 84, '9pm': 88, 'hawas-fire': 74, 'yara': 80, 'mayar': 86, 'noble-blush': 78, 'khamrah': 74, 'hayaati-gold-elixir': 86 };
-document.getElementById('cgrid').innerHTML = CMB.map((c, i) => {
+function drawCombos(list) { document.getElementById('cgrid').innerHTML = list.map((c, i) => {
   const ps = c.items.map(id => P.find(p => p.id === id)), sep = ps.reduce((s, p) => s + p.price, 0);
   const names = ps.map(p => p.n), list = names.length === 3 ? `${names[0]}, ${names[1]} y ${names[2]}` : names.join(' y ');
   return `<article class="combo reveal" style="transition-delay:${i * 80}ms">
@@ -597,7 +597,20 @@ document.getElementById('cgrid').innerHTML = CMB.map((c, i) => {
       <div class="cp"><b>${fmt(c.price)}</b><s>${fmt(sep)} por separado</s></div>
       <div class="cta"><a class="btn gold" target="_blank" rel="noopener" href="${WA(`Hola, quiero el combo ${c.n} de Navidad (${list}) a ${fmt(c.price)}.`)}">Pedir el combo</a></div>
     </div></article>`;
-}).join('');
+}).join(''); setTimeout(() => { for (const el of document.querySelectorAll('#cgrid .reveal')) el.classList.add('in'); updRails(); }, 50); }
+drawCombos(CMB);
+// los combos de la semana: si existe combos.json (lo publica la tarea de cada lunes), reemplaza a los de arriba
+fetch('combos.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !Array.isArray(d.combos) || !d.combos.length) return;
+  const ok = d.combos.filter(c => c.items && c.items.every(id => P.some(p => p.id === id)) && c.price > 0);
+  if (!ok.length) return;
+  if (d.volanta) document.querySelector('#combos .eyebrow').textContent = d.volanta;
+  if (d.titulo) document.getElementById('x-title').innerHTML = d.titulo;
+  if (d.bajada) document.querySelector('#combos .lead').textContent = d.bajada;
+  for (const c of ok) for (const id of c.items) if (!HGT[id]) HGT[id] = 80;
+  drawCombos(ok);
+  const sp = document.querySelector('#combos .rctl span'); if (sp) sp.textContent = 'Deslizá para ver los ' + ok.length + ' combos';
+}).catch(() => {});
 
 // ---- avisos ----
 const toasts = document.getElementById('toasts');

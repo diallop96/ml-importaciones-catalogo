@@ -48,3 +48,22 @@ columna B Producto, H COSTO TOTAL, J PRECIO DE CIERRE, L PISO negociable. Leer s
 - Fórmula de descripción: dato que no sabían → por qué importa → hasta 4 viñetas con → → oferta como consecuencia → pregunta suave → firma.
 - Cada pieza enseña algo y vende. Las noticias se usan solo como contexto positivo (clima, fechas, eventos, tendencias); nunca tragedias, política ni temas sensibles.
 - Todo dato de noticias o tendencias tiene que estar verificado con búsqueda web, con la fuente.
+
+## Publicación automática (la hace la tarea de cada lunes)
+Solo se publica si pasan TODOS los controles: tema con fuente verificada de esta semana, los 3 combos cumplen la regla de precios
+(calculada con código), los cuadros revisados sin textos cortados ni faltas, y la descripción respeta las reglas de marca.
+Si algo falla, no se publica nada: se manda el material a Diego para que lo revise.
+
+1. Video con dirección pública: copiar `…_liviano.mp4` a `semana/AAAA-MM-DD.mp4` en la raíz del repo.
+2. Combos en la página: escribir `combos.json` en la raíz del repo con este formato (items con los ids del catálogo; price = precio del combo):
+   {"volanta": "Los combos de la semana", "titulo": "Texto con <span class=\"serif\">parte en dorado.</span>", "bajada": "…",
+    "combos": [{"n": "Nombre", "tag": "Para él", "ln": "Ángulo en una línea", "items": ["id1", "id2", "id3"], "price": 209900}, …]}
+   La página arma sola el ahorro, los frascos y el botón de WhatsApp.
+3. Commit y push a `main` del repo diallop96/ml-importaciones-catalogo (pedir acceso de escritura con add_repo si hace falta).
+4. Publicar en Vercel con la herramienta create_deployment: teamId `team_CGvtgO9RgxkzyTYedWdgFHxT`, project `prj_6a4s9UzlMcAFA1aSDY1uTlO2AfRY`,
+   target `production`, gitSource {type: github, org: diallop96, repo: ml-importaciones-catalogo, ref: main, sha: el commit nuevo}.
+   Esperar a que get_deployment diga READY. El video queda en https://ml-importaciones-catalogo.vercel.app/semana/AAAA-MM-DD.mp4
+5. Instagram con Windsor.ai (connector `instagram`, cuenta `17841480522544665`, @m.l.importaciones):
+   - Reel: execute_action `create_video_post` con video_url (la del paso 4), caption (la descripción, máximo 2200 caracteres), share_to_feed true, thumb_offset 9000.
+   - Historia: execute_action `create_story` con el mismo video_url.
+6. Los estados de WhatsApp no se pueden publicar por API: se le mandan a Diego listos para copiar.
