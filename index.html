@@ -399,9 +399,22 @@ body{overflow:hidden}
       <ul class="pillars">
         <li><b>Probalo antes</b><span>Muestra de 5 ml al 10 % del precio. Si llevás el frasco, se descuenta.</span></li>
         <li><b>Elegimos juntos</b><span>Asesoramiento personal: por ocasión, estilo y presupuesto.</span></li>
-        <li><b>Llega a tu casa</b><span>Desde Esteban Echeverría, con envíos a todo el país.</span></li>
+        <li><b>Llega a tu casa</b><span>Se trae por encargo: la mayoría llega en 1 a 3 semanas y te confirmo la fecha al pedir. Envíos a todo el país.</span></li>
       </ul>
       <div class="cta"><a class="btn gold" id="c-wa" target="_blank" rel="noopener">Contame qué buscás</a><a class="btn line" href="https://instagram.com/m.l.importaciones" target="_blank" rel="noopener">Ver novedades en Instagram</a></div>
+    </div>
+  </div>
+    <div class="close" id="revender" aria-labelledby="r-title">
+    <p class="big reveal">3<small>packs para revender<br>en tu zona.</small></p>
+    <div class="reveal">
+      <h2 id="r-title">¿Querés revender? <span class="serif">Armá tu propio ingreso.</span></h2>
+      <p class="lead">Comprás un pack con precio por volumen y lo vendés al precio de esta lista. Te paso fotos, fichas y asesoramiento para que vendas desde el primer día.</p>
+      <ul class="pillars">
+        <li><b>Consultor · 5 frascos</b><span>$389.500. Vendiendo a precio de lista ganás unos $57.000.</span></li>
+        <li><b>Emprendedor · 10 frascos</b><span>$719.000. Vendiendo a precio de lista ganás unos $174.000.</span></li>
+        <li><b>Distribuidor · 20 frascos</b><span>$1.338.000. Vendiendo a precio de lista ganás unos $448.000.</span></li>
+      </ul>
+      <div class="cta"><a class="btn gold" id="r-wa" target="_blank" rel="noopener">Quiero revender</a></div>
     </div>
   </div>
     <footer>
@@ -517,6 +530,7 @@ const P = [
 const ST = {'khamrah':'dulce','yara':'dulce','club-de-nuit-intense':'intenso','asad':'intenso','hayaati-gold-elixir':'dulce','hawas-fire':'fresco','oud-for-glory':'intenso','salvo':'fresco','9pm':'dulce','mandarin-sky':'fresco','yara-candy':'dulce','mayar':'fresco','noble-blush':'dulce'};
 const WA = t => 'https://wa.me/5491167911329?text=' + encodeURIComponent(t);
 document.getElementById('c-wa').href = WA('Hola, vi el catálogo de ML Importaciones. Busco un perfume y te cuento qué me gusta: ');
+document.getElementById('r-wa').href = WA('Hola, vi el catálogo de ML Importaciones y me interesa revender. ¿Cómo funcionan los packs?');
 const fmt = n => 'ARS ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const sample = p => Math.round(p / 10);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
