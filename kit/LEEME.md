@@ -36,8 +36,9 @@ Asad → Sauvage Elixir de Dior · Salvo → Sauvage de Dior · 9pm → Ultra Ma
 Planilla "Cierres ML" (Google Sheets, id `1siQNeK-Xm4Lfmxq5WeyfrrWXwNLbyXqA5-7sIE22eCQ`), hoja `COSTOS_PERFUMES`:
 columna B Producto, H COSTO TOTAL, J PRECIO DE CIERRE, L PISO negociable. Leer siempre los valores del día.
 - Por separado = suma de los PRECIO DE CIERRE.
-- Precio del combo: terminado en .900, con un descuento de entre 15 y 20 % sobre "por separado",
-  por debajo de la suma de los PISO y con una ganancia (precio − suma de COSTO TOTAL) de al menos 25 % del precio.
+- Precio del combo: terminado en .900, el más bajo que deje una ganancia (precio − suma de COSTO TOTAL)
+  de al menos 35 % del precio (regla del cierre semanal). Con los costos actuales eso da un ahorro de ~7 % sobre "por separado".
+  Fórmula: redondear hacia arriba a .900 el valor suma(COSTO TOTAL) ÷ 0,65.
   Si no se cumplen las tres condiciones a la vez, cambiar el combo.
 
 ## Reglas de marca (no negociables)
