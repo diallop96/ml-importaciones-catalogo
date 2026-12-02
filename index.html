@@ -437,7 +437,7 @@ body{overflow:hidden}
     </div>
   </div>
     <footer>
-    <div>📍 <b>Esteban Echeverría · Envíos a todo el país</b><br>Escribime y te asesoro sin compromiso.<small>WhatsApp <a href="https://wa.me/5491167911329">11 6791-1329</a> · Instagram <a href="https://instagram.com/m.l.importaciones">@m.l.importaciones</a></small></div>
+    <div>📍 <b>Esteban Echeverría · Envíos a todo el país</b><br>Escribime y te asesoro sin compromiso.<small>WhatsApp <a id="f-wa" href="https://wa.me/5491167911329">11 6791-1329</a> · Instagram <a href="https://instagram.com/m.l.importaciones">@m.l.importaciones</a></small></div>
     <div><small>Precios de lista de ML Importaciones, diciembre 2026. Notas, comparaciones y duraciones según fichas de tiendas y reseñas de usuarios; “lo comparan con” describe cómo se los suele comparar, no una equivalencia.</small></div>
   </footer>
   </div>
@@ -547,7 +547,23 @@ const P = [
 ];
 // estilo de cada perfume, para el test
 const ST = {'khamrah':'dulce','yara':'dulce','club-de-nuit-intense':'intenso','asad':'intenso','hayaati-gold-elixir':'dulce','hawas-fire':'fresco','oud-for-glory':'intenso','salvo':'fresco','9pm':'dulce','mandarin-sky':'fresco','yara-candy':'dulce','mayar':'fresco','noble-blush':'dulce'};
-const WA = t => 'https://wa.me/5491167911329?text=' + encodeURIComponent(t);
+// Origen de la consulta: ?o=ig | mp | wa | qr | ref-nombre-apellido. Se guarda 30 días y se suma al final
+// del mensaje de WhatsApp, así cada consulta llega diciendo de dónde vino.
+const ORIGEN = (() => {
+  const N = {ig: 'Instagram', mp: 'Marketplace', wa: 'estado de WhatsApp', qr: 'tarjeta con QR', fb: 'Facebook'};
+  let o = new URLSearchParams(location.search).get('o') || '';
+  o = o.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  try {
+    if (o) localStorage.setItem('ml-origen', JSON.stringify({o, t: Date.now()}));
+    else { const g = JSON.parse(localStorage.getItem('ml-origen') || 'null'); if (g && Date.now() - g.t < 2592e6) o = g.o; }
+  } catch (e) {}
+  if (o.startsWith('ref-')) {
+    const n = o.slice(4).split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    return n ? 'Me lo recomendó: ' + n : '';
+  }
+  return N[o] ? 'Te encontré por ' + N[o] : '';
+})();
+const WA = t => 'https://wa.me/5491167911329?text=' + encodeURIComponent(ORIGEN ? t + '\n\n(' + ORIGEN + ')' : t);
 const ASE = {para: '', mom: '', pres: ''}, aseWa = document.getElementById('c-wa'), aseGusto = document.getElementById('ase-gusto');
 function aseMsg() {
   const l = ['Hola, vi el catálogo de ML Importaciones y quiero una recomendación.'];
@@ -572,6 +588,7 @@ aseGusto.addEventListener('input', aseMsg);
 document.getElementById('ase').addEventListener('submit', ev => ev.preventDefault());
 aseMsg();
 document.getElementById('r-wa').href = WA('Hola, vi el catálogo de ML Importaciones y me interesa revender. ¿Cómo funcionan los packs?');
+document.getElementById('f-wa').href = WA('Hola, vi el catálogo de ML Importaciones.');
 const fmt = n => 'ARS ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const sample = p => Math.round(p / 10);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
