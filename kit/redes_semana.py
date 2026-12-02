@@ -7,7 +7,7 @@ Escribe cada imagen al lado del piezas.json. Ver social/ESTRATEGIA-DICIEMBRE.md.
 Tipos de pieza (campo "tipo"):
   combo    -> feed 1080x1350. {"combo": "<n del combo en combos.json>", "titular": [l1, l2]}
   producto -> feed 1080x1350. {"items": [ids], "volanta", "titular": [l1, l2], "dato", "bajada", "bullets": [..]}
-  packs    -> feed 1080x1350. {"titular": [l1, l2], "bajada"}  (precios de PACKS, hoja PARAMETROS)
+  vendedores -> feed 1080x1350. {"titular": [l1, l2], "bajada"}  (programa de vendedores asociados, ver COMISION)
   historia -> 1080x1920.      {"items": [ids], "volanta", "titular": [l1, l2, l3], "dato", "bajada", "bullets": [..], "cta"}
 Todos llevan "archivo" (nombre de salida .jpg). Textos en HTML con entidades (&aacute; ...).
 Reglas de voz y formato: skill ml-piezas (voseo, sin "OFERTA", máx. 3 emojis, firma fija).
@@ -30,10 +30,10 @@ SITE = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
 PRECIO = {m.group(1): int(m.group(2)) for m in re.finditer(r"\{id:'([\w-]+)',.*?price:(\d+)", SITE)}
 NOMBRE = {m.group(1): m.group(2).replace("’", "&rsquo;") for m in re.finditer(r"\{id:'([\w-]+)',n:'([^']+)'", SITE)}
 
-# Packs de reventa — hoja PARAMETROS del Excel "Cierres ML". Si cambian ahí, cambiarlos acá.
-PACKS = [("Consultor", 5, 389500, 56900, "14,6%"),
-         ("Emprendedor", 10, 719000, 173800, "24,2%"),
-         ("Distribuidor", 20, 1338000, 447600, "33,5%")]
+# Vendedores asociados (reemplaza a los packs de reventa desde el 2/12/2026): sin inversión ni stock,
+# comisión sobre ventas pagadas y entregadas a clientes nuevos que llegan con el link personal (?o=ref-...).
+# Ejemplo con el Khamrah porque es el precio mediano del catálogo.
+COMISION, COMISION_ALTA, VENTAS_PARA_ALTA, EJEMPLO = 0.10, 0.15, 5, "khamrah"
 
 
 def ars(n):
@@ -117,19 +117,21 @@ def pieza(p, carpeta, combos):
   <div class="dato" style="margin-top:18px"><p style="font-size:56px;font-weight:700">{p['dato']}</p>
     <p style="font-size:28px;color:{APOYO}">{p.get('bajada', '')}</p></div>
   {lista(p.get('bullets', []))}{pie()}</div>"""
-    if p["tipo"] == "packs":
+    if p["tipo"] == "vendedores":
+        k = PRECIO[EJEMPLO]
         filas = "".join(f"""<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:2px solid {LINEA}">
-      <span><b style="font-size:40px">{n}</b><br><span style="font-size:26px;color:{APOYO}">{u} frascos &middot; invert&iacute;s {ars(inv)}</span></span>
-      <span style="text-align:right"><b class="gold" style="font-size:40px">{ars(g)}</b><br><span style="font-size:24px;color:{APOYO}">ganancia &middot; {r} de retorno</span></span></div>"""
-                        for n, u, inv, g, r in PACKS)
+      <span><b style="font-size:40px">{a}</b><br><span style="font-size:26px;color:{APOYO}">{b}</span></span>
+      <b class="gold" style="font-size:40px;text-align:right">{c}</b></div>""" for a, b, c in [
+            ("Invert&iacute;s", "sin stock y sin cobrarle a nadie", "ARS 0"),
+            (f"{COMISION:.0%} de cada venta", f"un {NOMBRE[EJEMPLO]} de {ars(k)}", ars(round(k * COMISION))),
+            (f"{COMISION_ALTA:.0%} desde la {VENTAS_PARA_ALTA}.&ordf; venta", f"en todas las del mes: {VENTAS_PARA_ALTA} {NOMBRE[EJEMPLO]}", ars(round(k * VENTAS_PARA_ALTA * COMISION_ALTA)))])
         return (1080, 1350), css(1080, 1350) + f"""<div class="feed">
-  <p class="vol">Para revender</p>
+  <p class="vol">Vend&eacute; conmigo</p>
   <h1 class="serif" style="font-size:66px;line-height:1.06;margin-top:16px">{t[0]}<br><span class="gold">{t[1]}</span></h1>
   <p style="font-size:30px;color:{APOYO};margin-top:22px;line-height:1.35">{p.get('bajada', '')}</p>
   <div style="margin-top:30px">{filas}</div>
-  <p style="font-size:22px;color:{APOYO};margin-top:14px">Ganancia vendiendo cada frasco al precio sugerido. Retorno = ganancia sobre lo que invert&iacute;s, no margen de venta.</p>
-  {lista(['Lo que no rota lo cambi&aacute;s durante 90 d&iacute;as', 'Una localidad, un revendedor'])}
-  <p class="firma" style="font-size:24px;margin-top:30px">{FIRMA}</p></div>"""
+  {lista(['Yo traigo, entrego y cobro', 'Cobr&aacute;s los viernes por transferencia'])}
+  {pie()}</div>"""
     if p["tipo"] == "historia":
         frascos(p["items"], 940, 560, os.path.join(carpeta, "_f.png"))
         return (1080, 1920), css(1080, 1920) + f"""<div style="position:absolute;inset:0;padding:270px 70px 0">
