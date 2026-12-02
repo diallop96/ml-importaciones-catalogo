@@ -310,6 +310,18 @@ body{overflow:hidden}
 .pillars b{display:block;font-size:15px;font-weight:600}
 .pillars span{display:block;color:var(--soft);font-size:14px;margin-top:4px;line-height:1.45}
 .close .cta{margin-top:24px}
+.ase{margin-top:22px;display:grid;gap:16px;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(26,22,18,.7)}
+.ase fieldset{border:0;margin:0;padding:0}
+.ase legend{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:8px}
+.ase .opts{display:flex;flex-wrap:wrap;gap:8px}
+.ase .chip{min-height:44px;color:var(--ink)}
+.ase .chip[aria-pressed=true]{color:#1A150D}
+.ase-txt span{display:block;font-size:13px;color:var(--gold);font-weight:600;margin-bottom:8px}
+.ase-txt small{color:var(--mute);font-weight:400}
+.ase-txt input{width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:16px}
+.ase-txt input:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.ase .cta{margin-top:4px}
+.ase-note{margin:0;font-size:13px;color:var(--mute)}
 @media(max-width:860px){
   .close{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr}
@@ -395,13 +407,20 @@ body{overflow:hidden}
     <p class="big reveal">113<small>perfumes trabajamos en total.<br>Esta vitrina muestra 13.</small></p>
     <div class="reveal">
       <h2 id="c-title">Estos son los 13 que más salen. <span class="serif">Hay 100 más.</span></h2>
-      <p class="lead">Si el que buscás no está acá, o todavía no sabés cuál es el tuyo, contame para quién es, cuándo lo vas a usar y qué perfumes te gustaron alguna vez. Te armo una recomendación entre los 113, con muestra para probar antes de decidir.</p>
+      <p class="lead">Tocá tres opciones y te respondo por WhatsApp con 2 o 3 perfumes elegidos entre los 113, con precio y muestra para probar antes de decidir.</p>
+      <form class="ase" id="ase" aria-label="Armá tu consulta">
+        <fieldset><legend>Es para</legend><div class="opts" data-k="para"><button type="button" class="chip">Mí</button><button type="button" class="chip">Regalo para él</button><button type="button" class="chip">Regalo para ella</button><button type="button" class="chip">Compartir en pareja</button></div></fieldset>
+        <fieldset><legend>Lo vas a usar</legend><div class="opts" data-k="mom"><button type="button" class="chip">Todos los días</button><button type="button" class="chip">De noche</button><button type="button" class="chip">En ocasiones especiales</button></div></fieldset>
+        <fieldset><legend>Presupuesto por frasco</legend><div class="opts" data-k="pres"><button type="button" class="chip">Hasta $70.000</button><button type="button" class="chip">$70.000 a $100.000</button><button type="button" class="chip">Más de $100.000</button></div></fieldset>
+        <label class="ase-txt"><span>Un perfume que te gustó alguna vez <small>(opcional)</small></span><input id="ase-gusto" type="text" maxlength="80" placeholder="Ej.: Sauvage, Good Girl, uno dulce con vainilla" autocomplete="off"></label>
+        <div class="cta"><a class="btn gold" id="c-wa" target="_blank" rel="noopener">Pedir mi recomendación</a><a class="btn line" href="https://instagram.com/m.l.importaciones" target="_blank" rel="noopener">Ver novedades en Instagram</a></div>
+        <p class="ase-note" id="ase-note">Respondo en el día. Sin compromiso.</p>
+      </form>
       <ul class="pillars">
         <li><b>Probalo antes</b><span>Muestra de 5 ml al 10 % del precio. Si llevás el frasco, se descuenta.</span></li>
-        <li><b>Elegimos juntos</b><span>Asesoramiento personal: por ocasión, estilo y presupuesto.</span></li>
+        <li><b>Original y sellado</b><span>Cada frasco llega sellado, con estuche y sello de autenticidad.</span></li>
         <li><b>Llega a tu casa</b><span>Se trae por encargo: la mayoría llega en 1 a 3 semanas y te confirmo la fecha al pedir. Envíos a todo el país.</span></li>
       </ul>
-      <div class="cta"><a class="btn gold" id="c-wa" target="_blank" rel="noopener">Contame qué buscás</a><a class="btn line" href="https://instagram.com/m.l.importaciones" target="_blank" rel="noopener">Ver novedades en Instagram</a></div>
     </div>
   </div>
     <div class="close" id="revender" aria-labelledby="r-title">
@@ -529,7 +548,29 @@ const P = [
 // estilo de cada perfume, para el test
 const ST = {'khamrah':'dulce','yara':'dulce','club-de-nuit-intense':'intenso','asad':'intenso','hayaati-gold-elixir':'dulce','hawas-fire':'fresco','oud-for-glory':'intenso','salvo':'fresco','9pm':'dulce','mandarin-sky':'fresco','yara-candy':'dulce','mayar':'fresco','noble-blush':'dulce'};
 const WA = t => 'https://wa.me/5491167911329?text=' + encodeURIComponent(t);
-document.getElementById('c-wa').href = WA('Hola, vi el catálogo de ML Importaciones. Busco un perfume y te cuento qué me gusta: ');
+const ASE = {para: '', mom: '', pres: ''}, aseWa = document.getElementById('c-wa'), aseGusto = document.getElementById('ase-gusto');
+function aseMsg() {
+  const l = ['Hola, vi el catálogo de ML Importaciones y quiero una recomendación.'];
+  if (ASE.para) l.push('Es para: ' + ASE.para + '.');
+  if (ASE.mom) l.push('Lo voy a usar: ' + ASE.mom.toLowerCase() + '.');
+  if (ASE.pres) l.push('Presupuesto por frasco: ' + ASE.pres.toLowerCase() + '.');
+  const g = aseGusto.value.trim();
+  if (g) l.push('Me gustó alguna vez: ' + g + '.');
+  if (l.length === 1) l.push('Te cuento qué me gusta: ');
+  aseWa.href = WA(l.join(String.fromCharCode(10)));
+}
+document.querySelectorAll('#ase .opts').forEach(g => g.addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  g.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', String(on));
+  ASE[g.dataset.k] = on ? b.textContent : '';
+  aseMsg();
+}));
+document.querySelectorAll('#ase .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+aseGusto.addEventListener('input', aseMsg);
+document.getElementById('ase').addEventListener('submit', ev => ev.preventDefault());
+aseMsg();
 document.getElementById('r-wa').href = WA('Hola, vi el catálogo de ML Importaciones y me interesa revender. ¿Cómo funcionan los packs?');
 const fmt = n => 'ARS ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const sample = p => Math.round(p / 10);
