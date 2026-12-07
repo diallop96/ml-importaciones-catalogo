@@ -1,39 +1,38 @@
 {
   "volanta": "Los combos de la semana",
-  "titulo": "Cinco regalos <span class=\"serif\">por persona.</span>",
-  "bajada": "Es lo que planea comprar cada uno estas fiestas. Un combo resuelve varios de una vez.",
+  "titulo": "El arbolito, <span class=\"serif\">con 35 grados.</span>",
+  "bajada": "El martes 8 se arma el arbolito y la semana llega a 35 grados. Lo que va abajo tiene que funcionar con calor.",
   "combos": [
     {
-      "n": "Tres para ellos",
+      "n": "Aire fresco",
       "tag": "Para él",
-      "ln": "Papá, hermano y cuñado en una sola compra.",
+      "ln": "Cítricos y notas frescas que rinden con 35 grados.",
       "items": [
+        "mandarin-sky",
         "salvo",
-        "hawas-fire",
-        "club-de-nuit-intense"
+        "hawas-fire"
       ],
-      "price": 268900
+      "price": 249900
     },
     {
-      "n": "Tres para ellas",
+      "n": "Frutal y liviano",
       "tag": "Para ella",
-      "ln": "Tres perfiles dulces para mamá, hermana y amiga.",
+      "ln": "Florales y frutales que acompañan el día sin cansar.",
       "items": [
-        "yara-candy",
         "mayar",
+        "yara-candy"
+      ],
+      "price": 128900
+    },
+    {
+      "n": "Cuando baja el sol",
+      "tag": "Para los dos",
+      "ln": "Dos dulces para las cenas de fin de año.",
+      "items": [
+        "khamrah",
         "noble-blush"
       ],
-      "price": 195900
-    },
-    {
-      "n": "Uno para los dos",
-      "tag": "Para los dos",
-      "ln": "Dos unisex para la pareja que comparte perfume.",
-      "items": [
-        "hayaati-gold-elixir",
-        "oud-for-glory"
-      ],
-      "price": 129900
+      "price": 138900
     }
   ]
 }

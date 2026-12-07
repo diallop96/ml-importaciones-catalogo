@@ -1,8 +1,8 @@
 {
-  "fecha": "SEMANA DEL 1 AL 7 DE DICIEMBRE",
+  "fecha": "SEMANA DEL 7 AL 13 DE DICIEMBRE",
   "volanta": "LOS COMBOS DE LA SEMANA",
-  "titulo": "Cinco regalos <span class=\"g\">por persona.</span>",
-  "bajada": "Es lo que planea comprar cada uno estas fiestas. Un combo resuelve varios de una vez.",
+  "titulo": "El arbolito, <span class=\"g\">con 35 grados.</span>",
+  "bajada": "El martes 8 se arma el arbolito y la semana llega a 35 grados. Lo que va abajo tiene que funcionar con calor.",
   "navidad": true,
   "nombres": {
     "khamrah": "Khamrah",
@@ -22,38 +22,37 @@
   "combos": [
     {
       "para": "PARA ÉL",
-      "nombre": "Ellos, <span class=\"g\">resueltos.</span>",
-      "angulo": "Papá, hermano y cuñado en una sola compra.",
+      "nombre": "Aire <span class=\"g\">fresco.</span>",
+      "angulo": "Cítricos y notas frescas que rinden con 35 grados.",
       "ids": [
+        "mandarin-sky",
         "salvo",
-        "hawas-fire",
-        "club-de-nuit-intense"
+        "hawas-fire"
       ],
-      "separado": 288700,
-      "precio": 237900
+      "separado": 268700,
+      "precio": 249900
     },
     {
       "para": "PARA ELLA",
-      "nombre": "Ellas, <span class=\"g\">resueltas.</span>",
-      "angulo": "Tres perfiles dulces para mamá, hermana y amiga.",
+      "nombre": "Frutal <span class=\"g\">y liviano.</span>",
+      "angulo": "Florales y frutales que acompañan el día sin cansar.",
       "ids": [
-        "yara-candy",
         "mayar",
-        "noble-blush"
+        "yara-candy"
       ],
-      "separado": 210700,
-      "precio": 173900
+      "separado": 137800,
+      "precio": 128900
     },
     {
       "para": "PARA LOS DOS",
-      "nombre": "Uno para <span class=\"g\">los dos.</span>",
-      "angulo": "Dos unisex para la pareja que comparte perfume.",
+      "nombre": "Cuando <span class=\"g\">baja el sol.</span>",
+      "angulo": "Dos dulces para las cenas de fin de año.",
       "ids": [
-        "hayaati-gold-elixir",
-        "oud-for-glory"
+        "khamrah",
+        "noble-blush"
       ],
-      "separado": 139800,
-      "precio": 115900
+      "separado": 148800,
+      "precio": 138900
     }
   ],
   "cierre_volanta": "ELEGÍ EL TUYO",
