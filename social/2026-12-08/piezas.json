@@ -1,0 +1,7 @@
+{"piezas": [
+ {"tipo":"combo","archivo":"combo-aire-fresco.jpg","combo":"Aire fresco","titular":["Para el calor de diciembre,","tres frescos en uno."]},
+ {"tipo":"combo","archivo":"combo-frutal-liviano.jpg","combo":"Frutal y liviano","titular":["Dos para ella,","livianos y frutales."]},
+ {"tipo":"combo","archivo":"combo-cuando-baja-el-sol.jpg","combo":"Cuando baja el sol","titular":["Dos dulces para","las cenas de fin de a&ntilde;o."]},
+ {"tipo":"historia","archivo":"historia-muestra.jpg","items":["khamrah","noble-blush"],"volanta":"Antes de regalar","titular":["&iquest;No sab&eacute;s","cu&aacute;l le","va a gustar?"],"dato":"Prob&aacute;s con 5 ml","bajada":"La muestra cuesta el 10% del frasco","bullets":["Se descuenta si despu&eacute;s lo llev&aacute;s","Te asesoro seg&uacute;n para qui&eacute;n es"],"cta":"Escribime y te recomiendo"},
+ {"tipo":"historia","archivo":"historia-vendedores.jpg","items":["khamrah"],"volanta":"Vend&eacute; conmigo","titular":["&iquest;Te preguntan","qu&eacute; perfume","regalar?"],"dato":"Cobr&aacute; por recomendar","bajada":"Sin inversi&oacute;n y sin stock","bullets":["10% de cada venta a clientes nuevos","15% en todas las del mes desde la 5.&ordf;"],"cta":"Escribime VENDER"}
+]}
