@@ -1,38 +1,38 @@
 {
   "volanta": "Los combos de la semana",
-  "titulo": "El arbolito, <span class=\"serif\">con 35 grados.</span>",
-  "bajada": "El martes 8 se arma el arbolito y la semana llega a 35 grados. Lo que va abajo tiene que funcionar con calor.",
+  "titulo": "Diez días <span class=\"serif\">para Navidad.</span>",
+  "bajada": "Uno de cada tres compra el regalo el último fin de semana o el mismo 24. Tres combos para resolverlo en una sola compra.",
   "combos": [
     {
-      "n": "Aire fresco",
+      "n": "Noche segura",
       "tag": "Para él",
-      "ln": "Cítricos y notas frescas que rinden con 35 grados.",
+      "ln": "Tres intensos para regalar sin dudar.",
       "items": [
-        "mandarin-sky",
-        "salvo",
-        "hawas-fire"
+        "club-de-nuit-intense",
+        "asad",
+        "9pm"
       ],
-      "price": 249900
+      "price": 278900
     },
     {
-      "n": "Frutal y liviano",
+      "n": "Dulce que acierta",
       "tag": "Para ella",
-      "ln": "Florales y frutales que acompañan el día sin cansar.",
+      "ln": "Dos dulces cremosos, fáciles de acertar.",
       "items": [
-        "mayar",
-        "yara-candy"
-      ],
-      "price": 128900
-    },
-    {
-      "n": "Cuando baja el sol",
-      "tag": "Para los dos",
-      "ln": "Dos dulces para las cenas de fin de año.",
-      "items": [
-        "khamrah",
+        "yara",
         "noble-blush"
       ],
-      "price": 138900
+      "price": 136900
+    },
+    {
+      "n": "Para compartir",
+      "tag": "Para los dos",
+      "ln": "Dos unisex para la cena del 24 y la del 31.",
+      "items": [
+        "khamrah",
+        "oud-for-glory"
+      ],
+      "price": 136900
     }
   ]
 }

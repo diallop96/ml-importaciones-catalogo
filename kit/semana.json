@@ -1,8 +1,8 @@
 {
-  "fecha": "SEMANA DEL 7 AL 13 DE DICIEMBRE",
+  "fecha": "SEMANA DEL 14 AL 20 DE DICIEMBRE",
   "volanta": "LOS COMBOS DE LA SEMANA",
-  "titulo": "El arbolito, <span class=\"g\">con 35 grados.</span>",
-  "bajada": "El martes 8 se arma el arbolito y la semana llega a 35 grados. Lo que va abajo tiene que funcionar con calor.",
+  "titulo": "Diez días <span class=\"g\">para Navidad.</span>",
+  "bajada": "Uno de cada tres compra el regalo el último fin de semana o el mismo 24. Tres combos para resolverlo en una sola compra.",
   "navidad": true,
   "nombres": {
     "khamrah": "Khamrah",
@@ -22,37 +22,37 @@
   "combos": [
     {
       "para": "PARA ÉL",
-      "nombre": "Aire <span class=\"g\">fresco.</span>",
-      "angulo": "Cítricos y notas frescas que rinden con 35 grados.",
+      "nombre": "Noche <span class=\"g\">segura.</span>",
+      "angulo": "Tres intensos para regalar sin dudar.",
       "ids": [
-        "mandarin-sky",
-        "salvo",
-        "hawas-fire"
+        "club-de-nuit-intense",
+        "asad",
+        "9pm"
       ],
-      "separado": 268700,
-      "precio": 249900
+      "separado": 298700,
+      "precio": 278900
     },
     {
       "para": "PARA ELLA",
-      "nombre": "Frutal <span class=\"g\">y liviano.</span>",
-      "angulo": "Florales y frutales que acompañan el día sin cansar.",
+      "nombre": "Dulce <span class=\"g\">que acierta.</span>",
+      "angulo": "Dos dulces cremosos, fáciles de acertar.",
       "ids": [
-        "mayar",
-        "yara-candy"
+        "yara",
+        "noble-blush"
       ],
-      "separado": 137800,
-      "precio": 128900
+      "separado": 146800,
+      "precio": 136900
     },
     {
       "para": "PARA LOS DOS",
-      "nombre": "Cuando <span class=\"g\">baja el sol.</span>",
-      "angulo": "Dos dulces para las cenas de fin de año.",
+      "nombre": "Para <span class=\"g\">compartir.</span>",
+      "angulo": "Dos unisex para la cena del 24 y la del 31.",
       "ids": [
         "khamrah",
-        "noble-blush"
+        "oud-for-glory"
       ],
-      "separado": 148800,
-      "precio": 138900
+      "separado": 146800,
+      "precio": 136900
     }
   ],
   "cierre_volanta": "ELEGÍ EL TUYO",
