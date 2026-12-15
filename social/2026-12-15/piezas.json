@@ -1,0 +1,23 @@
+{"piezas": [
+ {"tipo": "combo", "archivo": "combo-noche-segura.jpg", "combo": "Noche segura",
+  "titular": ["Tres intensos para", "regalar sin dudar."]},
+ {"tipo": "historia", "archivo": "historia-aguinaldo.jpg", "items": ["yara-candy", "khamrah", "asad"],
+  "volanta": "Aguinaldo",
+  "titular": ["Ma&ntilde;ana cobr&aacute;s", "el aguinaldo.", "Regal&aacute; perfume."],
+  "dato": "Desde ARS 66.900",
+  "bajada": "Perfumer&iacute;a &aacute;rabe por encargo, llega en 1 a 3 semanas.",
+  "bullets": ["Combos de 2 o 3 perfumes en una compra", "Muestra de 5 ml, se descuenta si lo llev&aacute;s"],
+  "cta": "Escribime por mensaje"},
+ {"tipo": "vendedores", "archivo": "vendedores-aguinaldo.jpg",
+  "titular": ["En la semana que m&aacute;s se regala,", "cobr&aacute; por recomendar."],
+  "bajada": "Compart&iacute;s el cat&aacute;logo con tu link personal. Si alguien compra, yo lo traigo y vos cobr&aacute;s tu parte."},
+ {"tipo": "combo", "archivo": "combo-para-compartir.jpg", "combo": "Para compartir",
+  "titular": ["Dos unisex para", "las dos cenas."]},
+ {"tipo": "historia", "archivo": "historia-mandarin-sky.jpg", "items": ["mandarin-sky"],
+  "volanta": "Para el verano",
+  "titular": ["Un perfume", "c&iacute;trico y fresco", "para el calor."],
+  "dato": "Odyssey Mandarin Sky",
+  "bajada": "Lo comparan con Scandal Pour Homme.",
+  "bullets": ["Fresco y c&iacute;trico, para el d&iacute;a", "Muestra de 5 ml para probarlo antes"],
+  "cta": "Escribime por mensaje"}
+]}
