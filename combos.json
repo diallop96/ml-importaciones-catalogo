@@ -1,38 +1,38 @@
 {
   "volanta": "Los combos de la semana",
-  "titulo": "Diez días <span class=\"serif\">para Navidad.</span>",
-  "bajada": "Uno de cada tres compra el regalo el último fin de semana o el mismo 24. Tres combos para resolverlo en una sola compra.",
+  "titulo": "Nochebuena <span class=\"serif\">a 30 grados.</span>",
+  "bajada": "El SMN anticipa 30° y nada de lluvia para el 24: el brindis va a ser afuera. Tres combos que se sienten al aire libre.",
   "combos": [
     {
-      "n": "Noche segura",
+      "n": "Del brindis al 25",
       "tag": "Para él",
-      "ln": "Tres intensos para regalar sin dudar.",
+      "ln": "Intenso para la noche, cítrico para el almuerzo del 25.",
       "items": [
         "club-de-nuit-intense",
-        "asad",
-        "9pm"
+        "hawas-fire",
+        "mandarin-sky"
       ],
-      "price": 278900
+      "price": 271900
     },
     {
-      "n": "Dulce que acierta",
+      "n": "Fresca toda la noche",
       "tag": "Para ella",
-      "ln": "Dos dulces cremosos, fáciles de acertar.",
+      "ln": "Floral frutal para la cena, dulce para el brindis.",
       "items": [
-        "yara",
+        "mayar",
+        "yara"
+      ],
+      "price": 134900
+    },
+    {
+      "n": "La foto del brindis",
+      "tag": "Para los dos",
+      "ln": "Uno para él y otro para ella, los dos dulces de noche.",
+      "items": [
+        "9pm",
         "noble-blush"
       ],
-      "price": 136900
-    },
-    {
-      "n": "Para compartir",
-      "tag": "Para los dos",
-      "ln": "Dos unisex para la cena del 24 y la del 31.",
-      "items": [
-        "khamrah",
-        "oud-for-glory"
-      ],
-      "price": 136900
+      "price": 163900
     }
   ]
 }

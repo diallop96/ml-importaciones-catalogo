@@ -1,8 +1,8 @@
 {
-  "fecha": "SEMANA DEL 14 AL 20 DE DICIEMBRE",
+  "fecha": "SEMANA DEL 21 AL 27 DE DICIEMBRE",
   "volanta": "LOS COMBOS DE LA SEMANA",
-  "titulo": "Diez días <span class=\"g\">para Navidad.</span>",
-  "bajada": "Uno de cada tres compra el regalo el último fin de semana o el mismo 24. Tres combos para resolverlo en una sola compra.",
+  "titulo": "Nochebuena <span class=\"g\">a 30 grados.</span>",
+  "bajada": "El SMN anticipa 30° y nada de lluvia para el 24: el brindis va a ser afuera. Tres combos que se sienten al aire libre.",
   "navidad": true,
   "nombres": {
     "khamrah": "Khamrah",
@@ -22,37 +22,37 @@
   "combos": [
     {
       "para": "PARA ÉL",
-      "nombre": "Noche <span class=\"g\">segura.</span>",
-      "angulo": "Tres intensos para regalar sin dudar.",
+      "nombre": "Del brindis <span class=\"g\">al 25.</span>",
+      "angulo": "Intenso para la noche, cítrico para el almuerzo del 25.",
       "ids": [
         "club-de-nuit-intense",
-        "asad",
-        "9pm"
+        "hawas-fire",
+        "mandarin-sky"
       ],
-      "separado": 298700,
-      "precio": 278900
+      "separado": 292700,
+      "precio": 271900
     },
     {
       "para": "PARA ELLA",
-      "nombre": "Dulce <span class=\"g\">que acierta.</span>",
-      "angulo": "Dos dulces cremosos, fáciles de acertar.",
+      "nombre": "Fresca <span class=\"g\">toda la noche.</span>",
+      "angulo": "Floral frutal para la cena, dulce para el brindis.",
       "ids": [
-        "yara",
-        "noble-blush"
+        "mayar",
+        "yara"
       ],
-      "separado": 146800,
-      "precio": 136900
+      "separado": 144800,
+      "precio": 134900
     },
     {
       "para": "PARA LOS DOS",
-      "nombre": "Para <span class=\"g\">compartir.</span>",
-      "angulo": "Dos unisex para la cena del 24 y la del 31.",
+      "nombre": "La foto <span class=\"g\">del brindis.</span>",
+      "angulo": "Uno para él y otro para ella, los dos dulces de noche.",
       "ids": [
-        "khamrah",
-        "oud-for-glory"
+        "9pm",
+        "noble-blush"
       ],
-      "separado": 146800,
-      "precio": 136900
+      "separado": 175800,
+      "precio": 163900
     }
   ],
   "cierre_volanta": "ELEGÍ EL TUYO",
