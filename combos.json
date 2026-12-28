@@ -1,38 +1,38 @@
 {
   "volanta": "Los combos de la semana",
-  "titulo": "Nochebuena <span class=\"serif\">a 30 grados.</span>",
-  "bajada": "El SMN anticipa 30° y nada de lluvia para el 24: el brindis va a ser afuera. Tres combos que se sienten al aire libre.",
+  "titulo": "Año Nuevo <span class=\"serif\">con aire fresco.</span>",
+  "bajada": "El SMN anticipa 13° de mínima y nada de lluvia para el 31. Con aire fresco, los perfumes intensos lucen más.",
   "combos": [
     {
-      "n": "Del brindis al 25",
+      "n": "Noche fresca, día de sol",
       "tag": "Para él",
-      "ln": "Intenso para la noche, cítrico para el almuerzo del 25.",
+      "ln": "Especiado para el 31, fresco para el 1 de enero.",
       "items": [
-        "club-de-nuit-intense",
+        "asad",
         "hawas-fire",
-        "mandarin-sky"
+        "salvo"
       ],
-      "price": 271900
+      "price": 261900
     },
     {
-      "n": "Fresca toda la noche",
+      "n": "Cremosa a medianoche",
       "tag": "Para ella",
-      "ln": "Floral frutal para la cena, dulce para el brindis.",
+      "ln": "Cremoso para el brindis, frutal para el día después.",
       "items": [
-        "mayar",
-        "yara"
+        "noble-blush",
+        "yara-candy"
+      ],
+      "price": 129900
+    },
+    {
+      "n": "Dulce para dos",
+      "tag": "Para los dos",
+      "ln": "Dulces y especiados: lucen más con aire fresco.",
+      "items": [
+        "khamrah",
+        "hayaati-gold-elixir"
       ],
       "price": 134900
-    },
-    {
-      "n": "La foto del brindis",
-      "tag": "Para los dos",
-      "ln": "Uno para él y otro para ella, los dos dulces de noche.",
-      "items": [
-        "9pm",
-        "noble-blush"
-      ],
-      "price": 163900
     }
   ]
 }

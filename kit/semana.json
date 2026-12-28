@@ -1,8 +1,8 @@
 {
-  "fecha": "SEMANA DEL 21 AL 27 DE DICIEMBRE",
+  "fecha": "SEMANA DEL 28/12 AL 3/1",
   "volanta": "LOS COMBOS DE LA SEMANA",
-  "titulo": "Nochebuena <span class=\"g\">a 30 grados.</span>",
-  "bajada": "El SMN anticipa 30° y nada de lluvia para el 24: el brindis va a ser afuera. Tres combos que se sienten al aire libre.",
+  "titulo": "Año Nuevo <span class=\"g\">con aire fresco.</span>",
+  "bajada": "El SMN anticipa 13° de mínima y nada de lluvia para el 31. Con aire fresco, los perfumes intensos lucen más.",
   "navidad": true,
   "nombres": {
     "khamrah": "Khamrah",
@@ -22,37 +22,37 @@
   "combos": [
     {
       "para": "PARA ÉL",
-      "nombre": "Del brindis <span class=\"g\">al 25.</span>",
-      "angulo": "Intenso para la noche, cítrico para el almuerzo del 25.",
+      "nombre": "Noche fresca, <span class=\"g\">día de sol.</span>",
+      "angulo": "Especiado para el 31, fresco para el 1 de enero.",
       "ids": [
-        "club-de-nuit-intense",
+        "asad",
         "hawas-fire",
-        "mandarin-sky"
+        "salvo"
       ],
-      "separado": 292700,
-      "precio": 271900
+      "separado": 280700,
+      "precio": 261900
     },
     {
       "para": "PARA ELLA",
-      "nombre": "Fresca <span class=\"g\">toda la noche.</span>",
-      "angulo": "Floral frutal para la cena, dulce para el brindis.",
+      "nombre": "Cremosa <span class=\"g\">a medianoche.</span>",
+      "angulo": "Cremoso para el brindis, frutal para el día después.",
       "ids": [
-        "mayar",
-        "yara"
+        "noble-blush",
+        "yara-candy"
       ],
-      "separado": 144800,
-      "precio": 134900
+      "separado": 139800,
+      "precio": 129900
     },
     {
       "para": "PARA LOS DOS",
-      "nombre": "La foto <span class=\"g\">del brindis.</span>",
-      "angulo": "Uno para él y otro para ella, los dos dulces de noche.",
+      "nombre": "Dulce <span class=\"g\">para dos.</span>",
+      "angulo": "Dulces y especiados: lucen más con aire fresco.",
       "ids": [
-        "9pm",
-        "noble-blush"
+        "khamrah",
+        "hayaati-gold-elixir"
       ],
-      "separado": 175800,
-      "precio": 163900
+      "separado": 144800,
+      "precio": 134900
     }
   ],
   "cierre_volanta": "ELEGÍ EL TUYO",
