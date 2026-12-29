@@ -10,7 +10,7 @@
 @font-face{font-family:Corm;font-style:italic;font-weight:600;src:url(../fonts/cormorant-garamond-latin-600-italic.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0A09}
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 42% at 50% 52%,#2C241A 0%,#15110D 50%,#0B0A09 80%)}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 95% 36% at 50% 0%,rgba(92,58,160,.62) 0%,rgba(45,27,78,0) 100%),radial-gradient(ellipse 95% 34% at 50% 100%,rgba(62,38,112,.7) 0%,rgba(45,27,78,0) 100%),radial-gradient(ellipse 75% 42% at 50% 52%,#2C241A 0%,#17121A 50%,#0C0A10 80%)}
 canvas{position:absolute;inset:0;width:1080px;height:1920px}
 #stage,#ov{position:absolute;inset:0}
 .b{position:absolute}
@@ -26,12 +26,12 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .url{position:absolute;left:0;right:0;font-size:42px;font-weight:600;color:#E9CF7A}
 .brand{position:absolute;left:0;right:0;font-size:24px;letter-spacing:.4em;font-weight:600;color:#8C8375}
 .num{position:absolute;left:0;right:0;font-family:Corm,serif;font-style:italic;font-weight:600;font-size:440px;line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#F6E3A1 0%,#D4AF37 55%,#8E6F1E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.bar{position:absolute;left:140px;right:140px;height:4px;border-radius:4px;background:#3A3328;overflow:hidden}
+.bar{position:absolute;left:140px;right:140px;height:4px;border-radius:4px;background:#4A3780;overflow:hidden}
 .bar i{display:block;height:100%;background:#E9CF7A}
 .row{position:absolute;left:110px;right:110px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .row .q{font-size:31px;color:#BDB4A6}
 .row .a{display:inline-block;padding:18px 44px;border-radius:999px;border:2px solid #3A3328;font-size:42px;font-weight:600;letter-spacing:-.01em}
-#phone{position:absolute;left:180px;top:470px;width:720px;height:1329px;border-radius:64px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 3px #4A4034,0 0 0 14px #14110E,0 0 0 16px #2A241C,0 60px 120px rgba(0,0,0,.8),0 0 160px rgba(233,207,122,.10);opacity:0}
+#phone{position:absolute;left:180px;top:470px;width:720px;height:1329px;border-radius:64px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 3px #4A4034,0 0 0 14px #14110E,0 0 0 16px #2A241C,0 60px 120px rgba(0,0,0,.8),0 0 190px rgba(132,96,214,.34);opacity:0}
 #phone img{position:absolute;left:0;top:0;width:720px;height:1329px;display:block}
 #phone .sel{position:absolute;border-radius:30px;border:3px solid #E9CF7A;background:rgba(233,207,122,.13)}
 #phone .rip{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,161,.55),rgba(246,227,161,0) 70%)}
@@ -80,7 +80,7 @@ function drawFx(T) {
   for (let i = 0; i < 26; i++) {
     const r = 50 + rnd(i + 9) * 120, sp = 8 + rnd(i + 3) * 16, x = rnd(i) * W + Math.sin(T * .25 + i) * 30;
     const y = ((rnd(i + 50) * (H + 2 * r) - T * sp) % (H + 2 * r) + (H + 2 * r)) % (H + 2 * r) - r;
-    const a = (.06 + .07 * rnd(i + 70)) * (.75 + .25 * Math.sin(T * 1.3 + i * 2)), c = '233,190,110';
+    const vi = i % 3 === 0, a = (.06 + .07 * rnd(i + 70)) * (.75 + .25 * Math.sin(T * 1.3 + i * 2)) * (vi ? 1.7 : 1), c = vi ? '132,96,214' : '233,190,110';
     const g = fxb.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.65, `rgba(${c},${a * .8})`); g.addColorStop(1, `rgba(${c},0)`);
     fxb.fillStyle = g; fxb.beginPath(); fxb.arc(x, y, r, 0, Math.PI * 2); fxb.fill();
   }
@@ -109,7 +109,7 @@ const A = { D: 18, CUTS: [0, 3.6, 10.6, 14.4, 18],
         el('perfumes trabajamos.', 'hl', 960, 1.2, t, .7, 'font-size:64px') + el('¿Cuál va con vos?', 'hl g', 1080, 2.0, t, .8, 'font-size:104px') + '</div>';
     } else if (T < 10.6) { const t = T - 3.6, o = out(t, 6.65); let done = 0, rows = '';
       QA.forEach(([q, a], k) => { const t0 = .55 + k * 1.15, kk = ease((t - t0) / .5), sel = ease((t - t0 - .5) / .3), pop = 1 + .07 * Math.sin(Math.PI * clamp((t - t0 - .5) / .35)); if (t > t0 + .5) done = k + 1;
-        rows += `<div class="row" style="top:${585 + k * 172}px;opacity:${kk};transform:translateY(${(1 - kk) * 26}px)"><span class="q">${q}</span><span class="a" style="transform:scale(${pop});border-color:rgba(233,207,122,${.25 + .75 * sel});background:rgba(233,207,122,${sel});color:${sel > .5 ? '#1A150D' : '#F4EFE6'}">${a}</span></div>`; });
+        rows += `<div class="row" style="top:${585 + k * 172}px;opacity:${kk};transform:translateY(${(1 - kk) * 26}px)"><span class="q">${q}</span><span class="a" style="transform:scale(${pop});border-color:rgba(${Math.round(lerp(155, 233, sel))},${Math.round(lerp(127, 207, sel))},${Math.round(lerp(219, 122, sel))},${.6 + .4 * sel});background:rgba(233,207,122,${sel});color:${sel > .5 ? '#1A150D' : '#F4EFE6'}">${a}</span></div>`; });
       const w = lerp(0, 100, clamp((t - .55) / (5 * 1.15)));
       ov.innerHTML = `<div style="opacity:${o}">` + el('TEST DE PERFIL · CLUB ML', 'eb', 250, .1, t) + el('Cinco preguntas<br><span class="g">arman tu perfil.</span>', 'hl', 310, .25, t, .7) +
         `<div class="bar" style="top:525px;opacity:${ease(t / .5)}"><i style="width:${w}%"></i></div>` + rows + '</div>';

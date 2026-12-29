@@ -365,6 +365,15 @@ body{overflow:hidden}
 .qnote{margin:14px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:560px){.qres.two{grid-template-columns:1fr}}
 @media(max-width:420px){.tabs a{padding:0 8px;font-size:12.5px}}
+/* violeta de marca (#2D1B4E) en el Club y en el test de perfil */
+:root{--vio:#2D1B4E;--vio2:#9B7FDB}
+#club{background:radial-gradient(ellipse 75% 55% at 88% 0%,rgba(84,52,146,.46),rgba(11,10,9,0) 72%),radial-gradient(ellipse 60% 60% at 8% 70%,rgba(45,27,78,.7),rgba(11,10,9,0) 72%)}
+#club .pillars li{border-color:rgba(155,127,219,.34);background:rgba(45,27,78,.32)}
+#club .btn.line{border-color:rgba(155,127,219,.55);background:rgba(45,27,78,.35)}
+.quiz.pf .qbox{border-color:rgba(155,127,219,.6);background:radial-gradient(ellipse 100% 62% at 50% 0%,#38246A 0%,#1A1330 56%,#100D16 100%)}
+.quiz.pf .qopts button,.quiz.pf .qres a{border-color:rgba(155,127,219,.34);background:rgba(45,27,78,.36)}
+.quiz.pf .qopts button:hover,.quiz.pf .qres a:hover{border-color:var(--gold2)}
+.quiz.pf .qbar{background:rgba(155,127,219,.3)}
 </style>
 </head>
 <body>
@@ -770,7 +779,7 @@ const QL = {
 let qmode = '';
 const qs = () => qmode === 'perfil' ? QS.concat(QX) : QS;
 let qa = {}, qi = 0;
-function openQuiz(m) { qmode = m === 'perfil' ? 'perfil' : ''; qa = {}; qi = 0; lastFocus = document.activeElement; quiz.classList.add('on'); scrim.classList.add('on'); quiz.setAttribute('aria-hidden', 'false'); drawQ(); }
+function openQuiz(m) { qmode = m === 'perfil' ? 'perfil' : ''; quiz.classList.toggle('pf', qmode === 'perfil'); qa = {}; qi = 0; lastFocus = document.activeElement; quiz.classList.add('on'); scrim.classList.add('on'); quiz.setAttribute('aria-hidden', 'false'); drawQ(); }
 function closeQuiz() { if (!quiz.classList.contains('on')) return; if (location.hash === '#perfil') history.replaceState(null, '', '#club'); quiz.classList.remove('on'); if (!drawer.classList.contains('on')) scrim.classList.remove('on'); quiz.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
 function drawQ() {
   const bar = document.getElementById('qz-bar'), step = document.getElementById('qz-step'), t = document.getElementById('qz-t');
