@@ -354,13 +354,24 @@ body{overflow:hidden}
   .chip{padding:7px 12px}
 }
 @media(prefers-reduced-motion:reduce){.ph,.card{transition:none}}
+/* club ml: test de perfil */
+#club .close{border-top:0;padding:clamp(18px,4vh,48px) 0}
+#club .eyebrow{margin:0 0 10px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+#club .pillars{margin-top:22px}
+#club .ase-note{margin-top:12px}
+.qprof{margin:-8px 0 16px;color:var(--soft);font-size:15px}
+.qprof b{color:var(--ink);font-weight:500}
+.qres.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qnote{margin:14px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.qres.two{grid-template-columns:1fr}}
+@media(max-width:420px){.tabs a{padding:0 8px;font-size:12.5px}}
 </style>
 </head>
 <body>
 <nav class="idx" id="idx" aria-label="Índice">
   <a class="mark" href="#inicio" aria-label="ML Importaciones, inicio"><span class="serif">ML</span> <span class="mk2">Importaciones</span></a>
-  <div class="tabs" role="tablist"><a href="#inicio" data-p="0">Inicio</a><a href="#combos" data-p="1">Combos</a><a href="#coleccion" data-p="2">Colección</a><a href="#mas" data-p="3">Asesoría</a><i class="ind" id="ind"></i></div>
-  <span class="pager"><button class="side prev" id="d-prev" aria-label="Pantalla anterior">←</button><span class="ctr" id="ctr">01 / 04</span><button class="side next" id="d-next" aria-label="Pantalla siguiente">→</button></span>
+  <div class="tabs" role="tablist"><a href="#inicio" data-p="0">Inicio</a><a href="#combos" data-p="1">Combos</a><a href="#coleccion" data-p="2">Colección</a><a href="#club" data-p="3">Club</a><a href="#mas" data-p="4">Asesoría</a><i class="ind" id="ind"></i></div>
+  <span class="pager"><button class="side prev" id="d-prev" aria-label="Pantalla anterior">←</button><span class="ctr" id="ctr">01 / 05</span><button class="side next" id="d-next" aria-label="Pantalla siguiente">→</button></span>
 </nav>
 <main class="deck" id="deck">
 <section class="panel intro bars" id="inicio" aria-label="Inicio">
@@ -399,6 +410,25 @@ body{overflow:hidden}
     </div>
   </div>
     <div class="railwrap"><div class="rail grid" id="grid" aria-live="polite"></div></div><div class="rctl"><span>Deslizá para ver toda la colección</span><button class="ra prev" data-rail="grid" aria-label="Perfumes anteriores">←</button><button class="ra next" data-rail="grid" aria-label="Más perfumes">→</button></div>
+  </div>
+</section>
+<section class="panel" id="club" aria-labelledby="cl-title">
+  <div class="pin">
+    <div class="close">
+    <p class="big reveal">5<small>preguntas para armar<br>tu perfil de perfume.</small></p>
+    <div class="reveal">
+      <p class="eyebrow">Club ML · por invitación</p>
+      <h2 id="cl-title">Primero tu perfil. <span class="serif">Después el frasco.</span></h2>
+      <p class="lead">Es fácil elegir un perfume por el frasco o porque lo usa otro. El Club ML empieza al revés: cinco preguntas registran qué te gusta, y cada recomendación parte de ahí.</p>
+      <div class="cta"><button type="button" class="btn gold" id="perfil-open">Hacer el test de perfil</button><a class="btn line" id="cl-wa" target="_blank" rel="noopener">Avisame cuando abra el Club</a></div>
+      <p class="ase-note">Menos de un minuto. Al final te muestro dos fragancias para vos y podés mandarme tu perfil por WhatsApp.</p>
+      <ul class="pillars">
+        <li><b>Tu perfil queda registrado</b><span>Lo que te gusta y lo que no. La próxima recomendación ya no empieza de cero.</span></li>
+        <li><b>Probás en persona</b><span>Encuentros del Club para oler y probar las fragancias antes de elegir.</span></li>
+        <li><b>Tu colección, a tu ritmo</b><span>Un frasco original y sellado cada dos meses, elegido por vos.</span></li>
+      </ul>
+    </div>
+  </div>
   </div>
 </section>
 <section class="panel" id="mas" aria-labelledby="c-title">
@@ -725,38 +755,69 @@ const QS = [
   { k: 'mom', t: '¿Cuándo lo vas a usar más?', o: [['Día', 'De día', 'Oficina, facultad, calor'], ['Noche', 'De noche', 'Salidas, cenas, frío'], ['Ocasión', 'En ocasiones especiales', 'Eventos, citas, fiestas']] },
   { k: 'st', t: '¿Qué te gusta sentir?', o: [['dulce', 'Dulce y envolvente', 'Vainilla, frutas, caramelo'], ['fresco', 'Fresco y limpio', 'Cítricos, notas marinas, flores'], ['intenso', 'Intenso, con carácter', 'Especias, oud, maderas']] },
 ];
+// test de perfil del Club ML: las 3 preguntas de arriba + estas 2
+const QX = [
+  { k: 'int', t: '¿Cuánto querés que se note?', o: [['suave', 'Suave y cercano', 'Se siente al acercarse'], ['presente', 'Que se note sin invadir', 'Acompaña todo el día'], ['estela', 'Que deje estela', 'Se siente al entrar']] },
+  { k: 'pres', t: '¿Cuánto pensás invertir en el frasco?', o: [['70', 'Hasta $70.000'], ['100', '$70.000 a $100.000'], ['999', 'Más de $100.000', 'Prefiero no limitarme']] },
+];
+// cuánto se hace notar cada perfume, según su ficha
+const IN = {'khamrah':'presente','yara':'suave','club-de-nuit-intense':'estela','asad':'estela','hayaati-gold-elixir':'presente','hawas-fire':'estela','oud-for-glory':'estela','salvo':'presente','9pm':'estela','mandarin-sky':'suave','yara-candy':'presente','mayar':'suave','noble-blush':'suave'};
+const QL = {
+  st: { dulce: 'Dulce', fresco: 'Fresco', intenso: 'Intenso' }, mom: { 'Día': 'de día', 'Noche': 'de noche', 'Ocasión': 'para ocasiones' },
+  para: { Hombre: 'él', Mujer: 'ella', Unisex: 'compartir', '*': 'regalar' }, int: { suave: 'suave y cercano', presente: 'que se note sin invadir', estela: 'que deje estela' },
+  pres: { '70': 'hasta $70.000', '100': '$70.000 a $100.000', '999': 'más de $100.000' },
+};
+let qmode = '';
+const qs = () => qmode === 'perfil' ? QS.concat(QX) : QS;
 let qa = {}, qi = 0;
-function openQuiz() { qa = {}; qi = 0; lastFocus = document.activeElement; quiz.classList.add('on'); scrim.classList.add('on'); quiz.setAttribute('aria-hidden', 'false'); drawQ(); }
-function closeQuiz() { if (!quiz.classList.contains('on')) return; quiz.classList.remove('on'); if (!drawer.classList.contains('on')) scrim.classList.remove('on'); quiz.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+function openQuiz(m) { qmode = m === 'perfil' ? 'perfil' : ''; qa = {}; qi = 0; lastFocus = document.activeElement; quiz.classList.add('on'); scrim.classList.add('on'); quiz.setAttribute('aria-hidden', 'false'); drawQ(); }
+function closeQuiz() { if (!quiz.classList.contains('on')) return; if (location.hash === '#perfil') history.replaceState(null, '', '#club'); quiz.classList.remove('on'); if (!drawer.classList.contains('on')) scrim.classList.remove('on'); quiz.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
 function drawQ() {
   const bar = document.getElementById('qz-bar'), step = document.getElementById('qz-step'), t = document.getElementById('qz-t');
-  if (qi < QS.length) {
-    const q = QS[qi]; step.textContent = `Pregunta ${qi + 1} de 3`; bar.style.width = (qi / 3 * 100) + '%'; t.textContent = q.t;
+  const L = qs(), pf = qmode === 'perfil';
+  if (qi < L.length) {
+    const q = L[qi]; step.textContent = `Pregunta ${qi + 1} de ${L.length}`; bar.style.width = (qi / L.length * 100) + '%'; t.textContent = q.t;
     qBody.innerHTML = `<div class="qopts">${q.o.map(([v, a, b], i) => `<button data-v="${v}" style="--i:${i}">${a}${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>`;
     qBody.querySelector('button').focus({ preventScroll: true });
   } else {
-    bar.style.width = '100%'; step.textContent = 'Tu resultado'; t.textContent = 'Estos tres son para vos.';
-    const res = pick(); qa.res = res.map(p => p.id);
+    const res = pick(pf ? 2 : 3); qa.res = res.map(p => p.id);
+    const perfil = QL.st[qa.st] + ' ' + QL.mom[qa.mom];
+    bar.style.width = '100%'; step.textContent = pf ? 'Tu perfil' : 'Tu resultado'; t.textContent = pf ? perfil + '.' : 'Estos tres son para vos.';
     const why = p => [p.mom === qa.mom ? p.w.replace('.', '') : '', ST[p.id] === qa.st ? ({ dulce: 'Dulce', fresco: 'Fresco', intenso: 'Intenso' })[qa.st] : '', p.para].filter(Boolean).join(' · ');
+    const card = (p, i) => `<a href="#${p.id}" data-go style="--i:${i}"><img src="hd/${p.id}.webp" alt=""><span><b>${p.n}</b><br><small>${fmt(p.price)} · muestra ${fmt(sample(p.price))}</small><br><span class="why">${why(p)}</span></span></a>`;
+    if (pf) {
+      const msg = ['Hola, hice el test de perfil del Club ML.', 'Mi perfil: ' + perfil + '.',
+        'Para: ' + QL.para[qa.para] + ' · Se nota: ' + QL.int[qa.int] + ' · Presupuesto: ' + QL.pres[qa.pres] + '.',
+        'Me sugirió: ' + res.map(p => p.n).join(' y ') + '.', 'Quiero que me avises cuando abra el Club.'].join(String.fromCharCode(10));
+      qBody.innerHTML = `<p class="qprof">Para <b>${QL.para[qa.para]}</b> · <b>${QL.int[qa.int]}</b> · <b>${QL.pres[qa.pres]}</b>. Estas dos fragancias van con ese perfil:</p>
+      <div class="qres two">${res.map(card).join('')}</div>
+      <div class="qact"><a class="btn gold" id="qz-wa" target="_blank" rel="noopener" href="${WA(msg)}">Enviar mi perfil por WhatsApp</a><button class="btn" id="qz-all">Guardar en mi selección</button><button class="btn" id="qz-again">Empezar de nuevo</button></div>
+      <p class="qnote">El Club ML arranca por invitación. Con tu perfil enviado, te aviso primero cuando abra.</p>`;
+      return;
+    }
     qBody.innerHTML = `<div class="qres">${res.map((p, i) => `<a href="#${p.id}" data-go style="--i:${i}"><img src="hd/${p.id}.webp" alt=""><span><b>${p.n}</b><br><small>${fmt(p.price)} · muestra ${fmt(sample(p.price))}</small><br><span class="why">${why(p)}</span></span></a>`).join('')}</div>
       <div class="qact"><button class="btn gold" id="qz-all">Guardar los tres en mi selección</button><button class="btn" id="qz-again">Empezar de nuevo</button></div>`;
   }
 }
-function pick() {
+function pick(n) {
   return P.map(p => {
     let s = 0;
     if (qa.para === '*') s += p.badge ? 2 : 0; else if (p.para === qa.para) s += 4; else if (p.para === 'Unisex') s += 2; else s -= 99;
     if (p.mom === qa.mom) s += 3; if (ST[p.id] === qa.st) s += 3; s += (13 - P.indexOf(p)) * 0.05;
+    if (qa.int && IN[p.id] === qa.int) s += 2; if (qa.int && ST[p.id] === qa.st) s += 1;
+    if (qa.pres) s += p.price <= +qa.pres * 1000 ? 1.5 : -3;
     return [s, p];
-  }).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  }).sort((a, b) => b[0] - a[0]).slice(0, n || 3).map(x => x[1]);
 }
 qBody.addEventListener('click', e => {
-  const o = e.target.closest('.qopts button'); if (o) { qa[QS[qi].k] = o.dataset.v; qi++; drawQ(); return; }
+  const o = e.target.closest('.qopts button'); if (o) { qa[qs()[qi].k] = o.dataset.v; qi++; drawQ(); return; }
   if (e.target.closest('[data-go]')) { closeQuiz(); return; }
-  if (e.target.id === 'qz-all') { for (const id of qa.res) if (!favs.includes(id)) favs.push(id); saveFavs(); syncFavs(); render(); toast('Guardamos los tres en tu selección'); closeQuiz(); return; }
+  if (e.target.id === 'qz-all') { for (const id of qa.res) if (!favs.includes(id)) favs.push(id); saveFavs(); syncFavs(); render(); toast(qmode === 'perfil' ? 'Guardamos las dos en tu selección' : 'Guardamos los tres en tu selección'); closeQuiz(); return; }
   if (e.target.id === 'qz-again') { qa = {}; qi = 0; drawQ(); }
 });
-document.getElementById('quiz-open').onclick = openQuiz; document.getElementById('qz-x').onclick = closeQuiz;
+document.getElementById('quiz-open').onclick = () => openQuiz(); document.getElementById('qz-x').onclick = closeQuiz;
+document.getElementById('perfil-open').onclick = () => openQuiz('perfil');
+document.getElementById('cl-wa').href = WA('Hola, quiero que me avises cuando abra el Club ML.');
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (quiz.classList.contains('on')) closeQuiz(); else if (drawer.classList.contains('on')) closeDrawer(); });
 
 // ---- pantallas laterales con índice ----
@@ -854,7 +915,8 @@ body.addEventListener('click', async e => {
   }
 });
 addEventListener('keydown', e => { if (!cur || quiz.classList.contains('on') || drawer.classList.contains('on')) return; if (e.target.matches && e.target.matches('input,select')) return; if (e.key === 'Escape') location.hash = PIDS[pi]; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-function route(ev) { const h = location.hash.slice(1); if (P.some(p => p.id === h)) { open(h); return; } if (cur) close(); const k = PIDS.indexOf(h); if (k >= 0) goTo(k, !ev); }
+function route(ev) { const h = location.hash.slice(1); if (P.some(p => p.id === h)) { open(h); return; } if (cur) close();
+  if (h === 'perfil') { goTo(PIDS.indexOf('club'), !ev); openQuiz('perfil'); return; } const k = PIDS.indexOf(h); if (k >= 0) goTo(k, !ev); }
 addEventListener('hashchange', route);
 
 // frasco girable en la ficha: arrastre con inercia y balanceo suave en reposo
