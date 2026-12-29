@@ -1,0 +1,60 @@
+{
+ "club_btn": [
+  16,
+  517.90625,
+  193.28125,
+  45.25
+ ],
+ "steps": [
+  {
+   "q": "¿Para quién es?",
+   "rect": [
+    39,
+    262.921875,
+    312,
+    56
+   ]
+  },
+  {
+   "q": "¿Cuándo lo vas a usar más?",
+   "rect": [
+    39,
+    386.1875,
+    312,
+    76.9375
+   ]
+  },
+  {
+   "q": "¿Qué te gusta sentir?",
+   "rect": [
+    39,
+    285.453125,
+    312,
+    76.9375
+   ]
+  },
+  {
+   "q": "¿Cuánto querés que se note?",
+   "rect": [
+    39,
+    473.125,
+    312,
+    76.9375
+   ]
+  },
+  {
+   "q": "¿Cuánto pensás invertir en el frasco?",
+   "rect": [
+    39,
+    386.1875,
+    312,
+    56
+   ]
+  }
+ ],
+ "perfil": "Dulce de noche.",
+ "res": [
+  "Khamrah",
+  "Asad"
+ ]
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Reels del test de perfil del Club ML · 1080x1920 · 30 fps. Uso: reel.html?r=a (De 113 a tu perfil, 18 s) o ?r=b (demostración con la pantalla real, 20 s).
+     window.frame(t) dibuja el cuadro del segundo t; lo filma render_reel.py. -->
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Corm;font-style:italic;font-weight:500;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Corm;font-style:italic;font-weight:600;src:url(../fonts/cormorant-garamond-latin-600-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0A09}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 42% at 50% 52%,#2C241A 0%,#15110D 50%,#0B0A09 80%)}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#stage,#ov{position:absolute;inset:0}
+.b{position:absolute}
+.b img.m{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.b img.r{position:absolute;left:0;top:100%;width:100%;transform:scaleY(-1);transform-origin:50% 0;opacity:.3;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 38%);margin-top:2px}
+.b .gl{position:absolute;inset:0;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;background:linear-gradient(105deg,rgba(255,240,210,0) 38%,rgba(255,240,210,.36) 50%,rgba(255,240,210,0) 62%);background-size:300% 100%}
+.b .in{position:relative}
+#ov{color:#F4EFE6;font-family:Inter,sans-serif;text-align:center}
+.eb{position:absolute;left:0;right:0;font-size:28px;letter-spacing:.34em;font-weight:600;color:#D4AF37}
+.hl{position:absolute;left:60px;right:60px;font-size:72px;line-height:1.08;font-weight:600;letter-spacing:-.03em}
+.g{font-family:Corm,serif;font-style:italic;font-weight:500;color:#E9CF7A;letter-spacing:0}
+.sub{position:absolute;left:100px;right:100px;font-size:34px;line-height:1.4;color:#C9C0B3}
+.url{position:absolute;left:0;right:0;font-size:42px;font-weight:600;color:#E9CF7A}
+.brand{position:absolute;left:0;right:0;font-size:24px;letter-spacing:.4em;font-weight:600;color:#8C8375}
+.num{position:absolute;left:0;right:0;font-family:Corm,serif;font-style:italic;font-weight:600;font-size:440px;line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#F6E3A1 0%,#D4AF37 55%,#8E6F1E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bar{position:absolute;left:140px;right:140px;height:4px;border-radius:4px;background:#3A3328;overflow:hidden}
+.bar i{display:block;height:100%;background:#E9CF7A}
+.row{position:absolute;left:110px;right:110px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.row .q{font-size:31px;color:#BDB4A6}
+.row .a{display:inline-block;padding:18px 44px;border-radius:999px;border:2px solid #3A3328;font-size:42px;font-weight:600;letter-spacing:-.01em}
+#phone{position:absolute;left:180px;top:470px;width:720px;height:1329px;border-radius:64px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 3px #4A4034,0 0 0 14px #14110E,0 0 0 16px #2A241C,0 60px 120px rgba(0,0,0,.8),0 0 160px rgba(233,207,122,.10);opacity:0}
+#phone img{position:absolute;left:0;top:0;width:720px;height:1329px;display:block}
+#phone .sel{position:absolute;border-radius:30px;border:3px solid #E9CF7A;background:rgba(233,207,122,.13)}
+#phone .rip{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,161,.55),rgba(246,227,161,0) 70%)}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="bg"></div><canvas id="fxb" width="1080" height="1920"></canvas>
+<div id="stage"></div>
+<div id="phone"></div>
+<canvas id="fxf" width="1080" height="1920"></canvas>
+<div id="ov"></div><div id="black"></div>
+<script>
+const W = 1080, H = 1920, R = new URLSearchParams(location.search).get('r') || 'a';
+const HREL = { 'khamrah': .80, 'yara': .92, 'club-de-nuit-intense': .95, 'asad': .95, 'hayaati-gold-elixir': .96, 'hawas-fire': .86, 'oud-for-glory': .92,
+  'salvo': .97, '9pm': .98, 'mandarin-sky': .80, 'yara-candy': .88, 'mayar': .98, 'noble-blush': .90 };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeIO = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const ov = document.getElementById('ov'), black = document.getElementById('black'), stage = document.getElementById('stage'), phone = document.getElementById('phone');
+function el(html, cls, top, t0, t, dur = .7, style = '') { const k = ease((t - t0) / dur); return `<div class="${cls}" style="top:${top}px;opacity:${k};transform:translateY(${(1 - k) * 30}px);${style}">${html}</div>`; }
+const out = (t, t1, d = .35) => 1 - ease((t - t1) / d);
+const B = {}, imgs = [];
+function bottle(key, id) {
+  const d = document.createElement('div'); d.className = 'b'; d.style.opacity = 0;
+  d.innerHTML = `<div class="in"><img class="m" src="../../hd/${id}.webp"><div class="gl" style="-webkit-mask-image:url(../../hd/${id}.webp)"></div><img class="r" src="../../hd/${id}.webp"></div>`;
+  stage.appendChild(d); B[key] = d; imgs.push(d.querySelector('img.m')); d.dataset.id = id;
+}
+function place(key, cx, bottom, h, ry, vis, glare, s = 1) {
+  const d = B[key], im = d.querySelector('img.m'), w = h * (im.naturalWidth / im.naturalHeight || .6);
+  d.style.width = w + 'px'; d.style.left = (cx - w / 2) + 'px'; d.style.top = (bottom - h) + 'px'; d.style.opacity = vis;
+  d.style.transform = `perspective(1800px) rotateY(${ry}deg) scale(${s})`; d.style.transformOrigin = '50% 100%';
+  d.querySelector('.gl').style.backgroundPosition = `${glare}% 0`;
+}
+function row(keys, cx, bottom, base, t, vis, gapK = 1) {
+  const ids = keys.map(k => B[k].dataset.id), n = keys.length;
+  const ws = ids.map((id, i) => { const im = B[keys[i]].querySelector('img.m'); return base * (HREL[id] || .9) * (im.naturalWidth / im.naturalHeight || .6); });
+  const gap = 26 * gapK, total = ws.reduce((a, b) => a + b, 0) + gap * (n - 1); let x = cx - total / 2;
+  keys.forEach((k, i) => { const w = ws[i]; place(k, x + w / 2, bottom, base * (HREL[ids[i]] || .9), (i - (n - 1) / 2) * -10 + Math.sin(t * .6 + i) * 5, vis, 120 - ((t * 18 + i * 30) % 140)); x += w + gap; });
+}
+function hideAll() { for (const k in B) B[k].style.opacity = 0; }
+// polvo dorado
+const fxb = document.getElementById('fxb').getContext('2d'), fxf = document.getElementById('fxf').getContext('2d');
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawFx(T) {
+  fxb.clearRect(0, 0, W, H); fxf.clearRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    const r = 50 + rnd(i + 9) * 120, sp = 8 + rnd(i + 3) * 16, x = rnd(i) * W + Math.sin(T * .25 + i) * 30;
+    const y = ((rnd(i + 50) * (H + 2 * r) - T * sp) % (H + 2 * r) + (H + 2 * r)) % (H + 2 * r) - r;
+    const a = (.06 + .07 * rnd(i + 70)) * (.75 + .25 * Math.sin(T * 1.3 + i * 2)), c = '233,190,110';
+    const g = fxb.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.65, `rgba(${c},${a * .8})`); g.addColorStop(1, `rgba(${c},0)`);
+    fxb.fillStyle = g; fxb.beginPath(); fxb.arc(x, y, r, 0, Math.PI * 2); fxb.fill();
+  }
+  fxf.shadowColor = 'rgba(255,230,170,0.9)'; fxf.shadowBlur = 10;
+  for (let i = 0; i < 45; i++) {
+    const dp = rnd(i + 400), sp = 12 + dp * 25, rr = 1.1 + dp * 2.2;
+    const x = rnd(i + 200) * W + Math.sin(T * (.5 + dp) + i) * (14 + dp * 22), y = ((rnd(i + 300) * (H + 40) - T * sp) % (H + 40) + H + 40) % (H + 40) - 20;
+    fxf.fillStyle = `rgba(255,${238 - Math.round(dp * 30)},${205 - Math.round(dp * 60)},${(.25 + dp * .45) * .7})`; fxf.beginPath(); fxf.arc(x, y, rr, 0, Math.PI * 2); fxf.fill();
+  }
+}
+const FIRMA = 'Esteban Echeverría · Envíos a todo el país';
+function cierre(t, top = 0) {
+  return el('CLUB ML · POR INVITACIÓN', 'eb', 470 + top, .2, t) + el('Primero tu perfil.<br><span class="g">Después el frasco.</span>', 'hl', 535 + top, .5, t, .8, 'font-size:84px') +
+    el('Hacé el test: link en mi perfil', 'url', 1235, 1.2, t, .8) + el('Entrá al catálogo y tocá <b style="color:#F4EFE6;font-weight:600">Club</b>. Menos de un minuto.', 'sub', 1305, 1.6, t, .8) +
+    el(FIRMA, 'sub', 1420, 2.0, t, .8, 'font-size:28px;color:#8C8375') + el('ML IMPORTACIONES', 'brand', 1800, 2.3, t, 1);
+}
+
+// ---------- Reel A · De 113 a tu perfil (18 s) ----------
+const QA = [['¿Para quién es?', 'Para él'], ['¿Cuándo lo vas a usar más?', 'De noche'], ['¿Qué te gusta sentir?', 'Dulce y envolvente'], ['¿Cuánto querés que se note?', 'Que deje estela'], ['¿Cuánto pensás invertir en el frasco?', '$70.000 a $100.000']];
+const A = { D: 18, CUTS: [0, 3.6, 10.6, 14.4, 18],
+  setup() { for (const [k, id] of [['r1', 'khamrah'], ['r2', 'asad'], ['f1', 'yara'], ['f2', 'khamrah'], ['f3', 'mandarin-sky']]) bottle(k, id); },
+  draw(T) {
+    hideAll();
+    if (T < 3.6) { const t = T, o = out(t, 3.25), n = Math.round(113 * ease(t / 1.6));
+      ov.innerHTML = `<div style="opacity:${o}">` + el('ML IMPORTACIONES', 'eb', 300, .2, t) + `<div class="num" style="top:470px;opacity:${ease(t / .5)};transform:scale(${lerp(.94, 1, ease(t / 1.8))})">${n}</div>` +
+        el('perfumes trabajamos.', 'hl', 960, 1.2, t, .7, 'font-size:64px') + el('¿Cuál va con vos?', 'hl g', 1080, 2.0, t, .8, 'font-size:104px') + '</div>';
+    } else if (T < 10.6) { const t = T - 3.6, o = out(t, 6.65); let done = 0, rows = '';
+      QA.forEach(([q, a], k) => { const t0 = .55 + k * 1.15, kk = ease((t - t0) / .5), sel = ease((t - t0 - .5) / .3), pop = 1 + .07 * Math.sin(Math.PI * clamp((t - t0 - .5) / .35)); if (t > t0 + .5) done = k + 1;
+        rows += `<div class="row" style="top:${585 + k * 172}px;opacity:${kk};transform:translateY(${(1 - kk) * 26}px)"><span class="q">${q}</span><span class="a" style="transform:scale(${pop});border-color:rgba(233,207,122,${.25 + .75 * sel});background:rgba(233,207,122,${sel});color:${sel > .5 ? '#1A150D' : '#F4EFE6'}">${a}</span></div>`; });
+      const w = lerp(0, 100, clamp((t - .55) / (5 * 1.15)));
+      ov.innerHTML = `<div style="opacity:${o}">` + el('TEST DE PERFIL · CLUB ML', 'eb', 250, .1, t) + el('Cinco preguntas<br><span class="g">arman tu perfil.</span>', 'hl', 310, .25, t, .7) +
+        `<div class="bar" style="top:525px;opacity:${ease(t / .5)}"><i style="width:${w}%"></i></div>` + rows + '</div>';
+    } else if (T < 14.4) { const t = T - 10.6, o = out(t, 3.45), enter = easeIO(t / .9);
+      row(['r1', 'r2'], 540, 1290 + (1 - enter) * 60, 600, T, enter * o, 2.2);
+      ov.innerHTML = `<div style="opacity:${o}">` + el('TU PERFIL', 'eb', 250, .1, t) + el('Dulce de noche.', 'hl g', 305, .3, t, .8, 'font-size:132px') +
+        el('Khamrah · Asad', 'sub', 1345, 1.0, t, .7, 'font-size:38px;color:#F4EFE6;font-weight:500') + el('Dos fragancias para empezar, elegidas para ese perfil.', 'sub', 1410, 1.4, t, .8) + '</div>';
+    } else { const t = T - 14.4;
+      row(['f1', 'f2', 'f3'], 540, 1160, 370, T, ease(t / .8), 1.3);
+      ov.innerHTML = cierre(t, -180);
+      black.style.opacity = 0;
+    }
+  } };
+
+// ---------- Reel B · demostración con la pantalla real (20 s) ----------
+let UI = null; const S = 720 / 390, shots = {};
+const Bq = { D: 20, CUTS: [0, 2.8, 7.6, 12.6, 16.4, 20],
+  async setup() {
+    UI = await (await fetch('ui/ui.json', { cache: 'no-store' })).json();
+    for (const [k, id] of [['f1', 'noble-blush'], ['f2', 'khamrah'], ['f3', 'hawas-fire']]) bottle(k, id);
+    for (const n of ['club', 'q1', 'q2', 'q3', 'q4', 'q5', 'res']) { const im = new Image(); im.src = `ui/${n}.jpg`; im.style.opacity = 0; phone.appendChild(im); shots[n] = im; imgs.push(im); }
+    for (const c of ['sel', 'rip']) { const d = document.createElement('div'); d.className = c; d.style.opacity = 0; phone.appendChild(d); shots[c] = d; }
+  },
+  draw(T) {
+    // textos
+    if (T < 2.8) { const t = T, o = out(t, 2.45);
+      ov.innerHTML = `<div style="opacity:${o}">` + el('¿Elegís perfume', 'hl', 650, .15, t, .7, 'font-size:104px') + el('por el frasco?', 'hl g', 770, .45, t, .8, 'font-size:132px') + el('Probá empezar por tu perfil.', 'sub', 990, 1.2, t, .8, 'font-size:40px') + '</div>';
+    } else if (T < 12.1) { const t = T - 2.8, o = out(t, 8.95);
+      ov.innerHTML = `<div style="opacity:${o}">` + el('TEST DE PERFIL · CLUB ML', 'eb', 215, .15, t) + el('Cinco preguntas, <span class="g">desde el celular.</span>', 'hl', 272, .35, t, .7, 'font-size:66px') + '</div>';
+    } else if (T < 16.4) { const t = T - 12.1, o = out(t, 3.95);
+      ov.innerHTML = `<div style="opacity:${o}">` + el('TU RESULTADO', 'eb', 215, .15, t) + el('Tu perfil y <span class="g">dos fragancias para vos.</span>', 'hl', 272, .35, t, .7, 'font-size:66px') + '</div>';
+    } else ov.innerHTML = cierre(T - 16.4, -180);
+    hideAll(); if (T >= 16.4) row(['f1', 'f2', 'f3'], 540, 1160, 370, T, ease((T - 16.6) / .8), 1.3);
+    // celular: entra en 2.8, sale en 16.4
+    const tin = T - 2.8, tout = T - 16.15, kin = easeIO(tin / .9), kout = easeIO(tout / .6);
+    phone.style.opacity = T < 2.8 ? 0 : Math.min(1, ease(tin / .5)) * (1 - kout);
+    phone.style.transform = `translateY(${(1 - kin) * 420 + kout * 500}px) scale(${lerp(1, 1.03, clamp((T - 12.1) / 4))})`;
+    // pantallas: club 0–1.3, luego una pregunta cada 1.6 s, resultado desde 9.3 (tiempo local del celular)
+    const lt = tin, seq = [['club', 0], ['q1', 1.3], ['q2', 2.9], ['q3', 4.5], ['q4', 6.1], ['q5', 7.7], ['res', 9.3]];
+    let cur = 0; for (let i = 0; i < seq.length; i++) if (lt >= seq[i][1]) cur = i;
+    for (const [n] of seq) { shots[n].style.opacity = 0; shots[n].style.transform = ''; }
+    const fade = ease((lt - seq[cur][1]) / .28);
+    if (cur > 0 && fade < 1) shots[seq[cur - 1][0]].style.opacity = 1;
+    shots[seq[cur][0]].style.opacity = cur === 0 ? 1 : fade; shots[seq[cur][0]].style.transform = `translateX(${(1 - fade) * (cur ? 36 : 0)}px)`;
+    // toque: 0.45 s antes de pasar a la pantalla siguiente
+    shots.sel.style.opacity = 0; shots.rip.style.opacity = 0;
+    if (cur < seq.length - 1) { const r = cur === 0 ? UI.club_btn : UI.steps[cur - 1].rect, tt = lt - (seq[cur + 1][1] - .45);
+      if (tt >= 0) { const k = ease(tt / .25), [x, y, w, h] = r.map(v => v * S), rr = lerp(20, 150, ease(tt / .45));
+        Object.assign(shots.sel.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', opacity: k, borderRadius: (cur === 0 ? h / 2 : 30) + 'px' });
+        Object.assign(shots.rip.style, { left: (x + w * .5 - rr) + 'px', top: (y + h * .5 - rr) + 'px', width: rr * 2 + 'px', height: rr * 2 + 'px', opacity: 1 - ease(tt / .45) }); } }
+  } };
+
+const REEL = R === 'b' ? Bq : A;
+window.D = REEL.D; window.CUTS = REEL.CUTS;
+window.frame = T => { drawFx(T); REEL.draw(T); black.style.opacity = T > REEL.D - .45 ? ease((T - (REEL.D - .45)) / .45) * .0 : 0; };
+window.ready = (async () => { await REEL.setup(); await document.fonts.ready; await Promise.all(['400 30px Inter', '500 30px Inter', '600 30px Inter', 'italic 500 30px Corm', 'italic 600 30px Corm'].map(f => document.fonts.load(f)));
+  await Promise.all(imgs.map(im => im.complete && im.naturalWidth ? 1 : new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('no cargó ' + im.src)); }))); window.frame(0); return true; })();
+</script></body></html>
